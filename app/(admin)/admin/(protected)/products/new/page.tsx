@@ -1,23 +1,32 @@
-import Link from "next/link";
+import { getAllCategoriesSafe } from "@/lib/categories";
 import NewProductForm from "./NewProductForm";
+import AdminShell from "@/components/admin/AdminShell";
+import Link from "next/link";
 
-export default function NewProductPage() {
+export const dynamic = "force-dynamic";
+
+export default async function NewProductPage() {
+  const { categories } = await getAllCategoriesSafe();
+  const productCats = categories
+    .filter((c) => c.kind === "product" || c.kind === "both")
+    .map((c) => c.name);
+
   return (
-    <div className="mx-auto max-w-3xl">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-semibold text-slate-900">New product</h1>
-          <p className="mt-2 text-sm text-slate-600">Keep it shorter and clear.</p>
-        </div>
-        <Link className="text-sm font-medium text-brand-500 hover:text-brand-700" href="/admin/products">
-          ← Back
+    <AdminShell
+      title="New product"
+      subtitle="Keep it shorter and clear."
+      actions={
+        <Link
+          href="/admin/products"
+          className="inline-flex h-10 items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 hover:border-slate-400"
+        >
+          Back
         </Link>
+      }
+    >
+      <div className="rounded-3xl border border-slate-200 bg-white/85 p-6 shadow-sm backdrop-blur">
+        <NewProductForm categories={productCats} />
       </div>
-
-      <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <NewProductForm />
-      </div>
-    </div>
+    </AdminShell>
   );
 }
-

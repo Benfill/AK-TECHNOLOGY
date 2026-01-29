@@ -6,7 +6,7 @@ import { createProductAction } from "../actions";
 
 const initialState: CreateProductState = undefined;
 
-export default function NewProductForm() {
+export default function NewProductForm({ categories }: { categories: string[] }) {
   const [state, action] = useFormState(createProductAction, initialState);
 
   return (
@@ -38,6 +38,25 @@ export default function NewProductForm() {
       </div>
 
       <div className="grid gap-1">
+        <label className="text-xs font-medium text-slate-700" htmlFor="category">
+          Category (optional)
+        </label>
+        <select
+          id="category"
+          name="category"
+          className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
+          defaultValue=""
+        >
+          <option value="">—</option>
+          {categories.map((c) => (
+            <option key={c} value={c}>
+              {c}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div className="grid gap-1">
         <label className="text-xs font-medium text-slate-700" htmlFor="shortDescription">
           Short description
         </label>
@@ -45,9 +64,11 @@ export default function NewProductForm() {
           id="shortDescription"
           name="shortDescription"
           required
+          minLength={3}
           className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
           placeholder="1–2 lines: what it is + why it matters."
         />
+        <p className="text-xs text-slate-500">Minimum 3 characters.</p>
       </div>
 
       <div className="grid gap-1">
@@ -59,9 +80,11 @@ export default function NewProductForm() {
           name="description"
           rows={8}
           required
+          minLength={10}
           className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
           placeholder="Shorter and clear. One idea per line."
         />
+        <p className="text-xs text-slate-500">Minimum 10 characters.</p>
       </div>
 
       <div className="grid gap-1">
@@ -84,4 +107,3 @@ export default function NewProductForm() {
     </form>
   );
 }
-

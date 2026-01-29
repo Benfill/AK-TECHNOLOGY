@@ -1,0 +1,76 @@
+"use client";
+
+import { useFormState } from "react-dom";
+import type { CreateCategoryState } from "../actions";
+import { createCategoryAction } from "../actions";
+
+const initial: CreateCategoryState = undefined;
+
+export default function CategoryForm() {
+  const [state, action] = useFormState(createCategoryAction, initial);
+
+  return (
+    <form action={action} className="space-y-5">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-1">
+          <label className="text-xs font-medium text-slate-700" htmlFor="name">
+            Name
+          </label>
+          <input
+            id="name"
+            name="name"
+            required
+            className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
+            placeholder="e.g. Security Systems"
+          />
+        </div>
+        <div className="grid gap-1">
+          <label className="text-xs font-medium text-slate-700" htmlFor="slug">
+            Slug (optional)
+          </label>
+          <input
+            id="slug"
+            name="slug"
+            className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
+            placeholder="security-systems"
+          />
+        </div>
+      </div>
+
+      <div className="grid gap-1">
+        <label className="text-xs font-medium text-slate-700" htmlFor="kind">
+          Applies to
+        </label>
+        <select
+          id="kind"
+          name="kind"
+          required
+          defaultValue="product"
+          className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
+        >
+          <option value="product">Products</option>
+          <option value="service">Services</option>
+          <option value="both">Both</option>
+        </select>
+      </div>
+
+      <div className="grid gap-1">
+        <label className="text-xs font-medium text-slate-700" htmlFor="description">
+          Description (optional)
+        </label>
+        <input
+          id="description"
+          name="description"
+          className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
+        />
+      </div>
+
+      <button className="inline-flex h-11 items-center justify-center rounded-xl bg-brand-500 px-5 text-sm font-medium text-white hover:bg-brand-700">
+        Create category
+      </button>
+
+      {state?.error ? <p className="text-sm font-medium text-red-700">{state.error}</p> : null}
+    </form>
+  );
+}
+

@@ -25,7 +25,8 @@ npm run dev
 ## Admin
 
 - Visit `/admin/login`
-- Set `ADMIN_PASSWORD` in `.env`
+- For Firebase auth, set `AUTH_MODE="firebase"` and the `FIREBASE_*` + `NEXT_PUBLIC_FIREBASE_*` vars in `.env`.
+- For password auth (fallback), set `AUTH_MODE="password"` and `ADMIN_PASSWORD` + `COOKIE_SECRET`.
 
 ## Google Sheets DB
 
@@ -34,6 +35,9 @@ npm run dev
   - `Leads` header row: `id,productId,productSlug,productName,name,email,phone,company,message,createdAt,status`
 - Optional contact form tab:
   - `Contacts` header row: `id,name,email,phone,message,createdAt`
+- Optional catalog tabs:
+  - `Services` header row: `id,slug,name,shortDescription,description,imageUrl,category,createdAt,updatedAt`
+  - `Categories` header row: `id,slug,name,kind,description,createdAt,updatedAt`
 - Share the sheet with your Service Account email.
 - Set `GOOGLE_SHEET_ID`, `GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_PRIVATE_KEY` in `.env`.
 # AK-TECHNOLOGY

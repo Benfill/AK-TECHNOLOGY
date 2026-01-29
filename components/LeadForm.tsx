@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useToast } from "@/components/ToastProvider";
 
 type LeadFormProps = {
   productId: string;
@@ -9,6 +10,7 @@ type LeadFormProps = {
 export default function LeadForm({ productId }: LeadFormProps) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
+  const toast = useToast();
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -38,10 +40,13 @@ export default function LeadForm({ productId }: LeadFormProps) {
       }
 
       setStatus("sent");
+      toast.push({ variant: "success", title: "Request sent", message: "We’ll reply soon." });
       (e.currentTarget as HTMLFormElement).reset();
     } catch (err) {
       setStatus("error");
-      setError(err instanceof Error ? err.message : "Failed to submit.");
+      const msg = err instanceof Error ? err.message : "Failed to submit.";
+      setError(msg);
+      toast.push({ variant: "error", title: "Request failed", message: msg });
     }
   }
 
@@ -116,9 +121,7 @@ export default function LeadForm({ productId }: LeadFormProps) {
       </button>
 
       {status === "sent" ? (
-        <p className="text-sm font-medium text-emerald-700">
-          Thanks — we received your request.
-        </p>
+        <p className="text-sm font-medium text-emerald-700">Thanks — we received your request.</p>
       ) : null}
       {status === "error" ? (
         <p className="text-sm font-medium text-red-700">{error ?? "Failed to submit."}</p>

@@ -1,11 +1,12 @@
 import { unstable_noStore as noStore } from "next/cache";
 import crypto from "crypto";
-import { appendSheet, readSheet } from "@/lib/sheets";
+import { appendSheet, deleteSheetRow, readSheet, writeSheet } from "@/lib/sheets";
 
 export type Product = {
   id: string;
   slug: string;
   name: string;
+  category: string | null;
   shortDescription: string;
   description: string;
   imageUrl: string | null;
@@ -24,24 +25,61 @@ function nowIso() {
 
 function parseProducts(values: unknown[][]): Product[] {
   if (!values.length) return [];
-  const rows = values.slice(1); // skip header
+
+  const norm = (v: unknown) => asString(v).trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+  const header = (values[0] ?? []).map(norm);
+  const hasHeader = header.includes("id") && header.includes("slug") && header.includes("name");
+  const rows = hasHeader ? values.slice(1) : values;
+
+  const idx = (key: string, fallback: number) => {
+    const i = header.indexOf(key);
+    return i >= 0 ? i : fallback;
+  };
+
+  const iId = idx("id", 0);
+  const iSlug = idx("slug", 1);
+  const iName = idx("name", 2);
+  const iShort = idx("shortdescription", 3);
+  const iDesc = idx("description", 4);
+  const iImage = idx("imageurl", 5);
+  const iCategory = idx("category", -1);
+  const iCreatedAt = idx("createdat", iCategory >= 0 ? 7 : 6);
+  const iUpdatedAt = idx("updatedat", iCategory >= 0 ? 8 : 7);
+
+  const looksLikeIso = (v: unknown) => {
+    const s = asString(v);
+    return s.length >= 10 && s.includes("T") && s.includes(":");
+  };
+
   const products = rows
     .map((row) => {
-      const [
-        id,
-        slug,
-        name,
-        shortDescription,
-        description,
-        imageUrl,
-        createdAt,
-        updatedAt
-      ] = row ?? [];
+      const id = (row ?? [])[iId];
+      const slug = (row ?? [])[iSlug];
+      const name = (row ?? [])[iName];
+      const shortDescription = (row ?? [])[iShort];
+      const description = (row ?? [])[iDesc];
+      const imageUrl = (row ?? [])[iImage];
+      const rawRow = row ?? [];
+
+      let category = iCategory >= 0 ? rawRow[iCategory] : "";
+      let createdAt = rawRow[iCreatedAt];
+      let updatedAt = rawRow[iUpdatedAt];
+
+      // Backward compatibility:
+      // - Old sheet: no "category" column (createdAt at 6, updatedAt at 7)
+      // - New sheet: includes "category" (category at 6, createdAt at 7, updatedAt at 8)
+      // If header is missing/outdated, infer based on row shape + ISO timestamps.
+      if (iCategory < 0 && rawRow.length >= 9 && looksLikeIso(rawRow[7]) && looksLikeIso(rawRow[8])) {
+        category = rawRow[6];
+        createdAt = rawRow[7];
+        updatedAt = rawRow[8];
+      }
 
       const p: Product = {
         id: asString(id),
         slug: asString(slug),
         name: asString(name),
+        category: asString(category) || null,
         shortDescription: asString(shortDescription),
         description: asString(description),
         imageUrl: asString(imageUrl) || null,
@@ -59,7 +97,7 @@ function parseProducts(values: unknown[][]): Product[] {
 
 export async function getAllProducts() {
   noStore();
-  const values = await readSheet("Products!A1:H");
+  const values = await readSheet("Products!A1:I");
   const products = parseProducts(values);
   return products.sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
 }
@@ -76,6 +114,45 @@ export async function getProductBySlug(slug: string) {
   return all.find((p) => p.slug === slug) ?? null;
 }
 
+export async function getProductById(id: string) {
+  noStore();
+  const all = await getAllProducts();
+  return all.find((p) => p.id === id) ?? null;
+}
+
+export async function getProductByIdSafe(id: string) {
+  try {
+    const product = await getProductById(id);
+    return { product, error: null as string | null };
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Failed to load product.";
+    console.error(message);
+    return { product: null as Product | null, error: message };
+  }
+}
+
+export async function getAllProductsSafe() {
+  try {
+    const products = await getAllProducts();
+    return { products, error: null as string | null };
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Failed to load products.";
+    console.error(message);
+    return { products: [] as Product[], error: message };
+  }
+}
+
+export async function getProductBySlugSafe(slug: string) {
+  try {
+    const product = await getProductBySlug(slug);
+    return { product, error: null as string | null };
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Failed to load product.";
+    console.error(message);
+    return { product: null as Product | null, error: message };
+  }
+}
+
 async function getAllSlugs() {
   const values = await readSheet("Products!B2:B");
   return values.map((r) => asString(r?.[0])).filter(Boolean);
@@ -84,6 +161,7 @@ async function getAllSlugs() {
 export async function createProduct(input: {
   name: string;
   slug: string;
+  category?: string | null;
   shortDescription: string;
   description: string;
   imageUrl?: string | null;
@@ -106,20 +184,69 @@ export async function createProduct(input: {
     input.shortDescription,
     input.description,
     input.imageUrl ?? "",
+    input.category ?? "",
     createdAt,
     updatedAt
   ];
 
-  await appendSheet("Products!A1:H", [row]);
+  await appendSheet("Products!A1:I", [row]);
 
   return {
     id,
     slug: candidate,
     name: input.name,
+    category: input.category ?? null,
     shortDescription: input.shortDescription,
     description: input.description,
     imageUrl: input.imageUrl ?? null,
     createdAt,
     updatedAt
   } satisfies Product;
+}
+
+async function findProductRowById(id: string) {
+  const values = await readSheet("Products!A2:A");
+  const idx = values.findIndex((r) => asString(r?.[0]) === id);
+  if (idx === -1) return null;
+  return idx + 2; // 1-based row number
+}
+
+export async function updateProduct(input: {
+  id: string;
+  name: string;
+  slug: string;
+  category?: string | null;
+  shortDescription: string;
+  description: string;
+  imageUrl?: string | null;
+}) {
+  const row = await findProductRowById(input.id);
+  if (!row) throw new Error("Product not found.");
+
+  const existing = await readSheet(`Products!A${row}:I${row}`);
+  const existingRow = existing[0] ?? [];
+  const createdAt = asString(existingRow[7] ?? existingRow[6] ?? "") || nowIso();
+
+  const updatedAt = nowIso();
+  const newRow = [
+    input.id,
+    input.slug,
+    input.name,
+    input.shortDescription,
+    input.description,
+    input.imageUrl ?? "",
+    input.category ?? "",
+    createdAt,
+    updatedAt
+  ];
+
+  await writeSheet(`Products!A${row}:I${row}`, [newRow]);
+  return true;
+}
+
+export async function deleteProduct(id: string) {
+  const row = await findProductRowById(id);
+  if (!row) return false;
+  await deleteSheetRow("Products", row);
+  return true;
 }

@@ -11,9 +11,17 @@ export default {
           500: "#1C76BA",
           700: "#0E4F77"
         }
+      },
+      keyframes: {
+        marquee: {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-50%)" }
+        }
+      },
+      animation: {
+        marquee: "marquee 28s linear infinite"
       }
     }
   },
   plugins: []
 } satisfies Config;
-

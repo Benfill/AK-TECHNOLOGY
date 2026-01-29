@@ -73,14 +73,59 @@ async function sheetsFetch(path: string, init?: RequestInit) {
   const sheetId = requiredEnv("GOOGLE_SHEET_ID");
   const token = await getAccessToken();
   const url = `${SHEETS_BASE}/${sheetId}${path}`;
-  const res = await fetch(url, {
-    ...init,
-    headers: {
-      ...(init?.headers ?? {}),
-      authorization: `Bearer ${token}`
-    }
-  });
-  return res;
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15_000);
+  try {
+    const res = await fetch(url, {
+      ...init,
+      signal: controller.signal,
+      headers: {
+        ...(init?.headers ?? {}),
+        authorization: `Bearer ${token}`
+      }
+    });
+    return res;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+function hintFromGoogleErrorText(text: string) {
+  if (text.includes("sheets.googleapis.com") && text.toLowerCase().includes("disabled")) {
+    return "Enable Google Sheets API for the service account’s project, then retry.";
+  }
+  if (text.toLowerCase().includes("permission") || text.toLowerCase().includes("not have permission")) {
+    return "Share the spreadsheet with the Service Account email (Editor).";
+  }
+  return "";
+}
+
+type SpreadsheetMeta = { sheets?: { properties?: { sheetId?: number; title?: string } }[] };
+
+async function getSheetIdByTitle(title: string) {
+  const cacheKey = "__ak_sheet_ids";
+  const globalCache = global as unknown as { [cacheKey]?: Record<string, number> };
+  const cached = globalCache[cacheKey];
+  if (cached && cached[title] !== undefined) return cached[title];
+
+  const res = await sheetsFetch(`?fields=sheets(properties(sheetId,title))`);
+  if (!res.ok) {
+    const text = await res.text().catch(() => "");
+    const hint = hintFromGoogleErrorText(text);
+    throw new Error(
+      `Sheets metadata error (${res.status}): ${text.slice(0, 300)}${hint ? ` — ${hint}` : ""}`
+    );
+  }
+  const json = (await res.json()) as SpreadsheetMeta;
+  const map: Record<string, number> = {};
+  for (const s of json.sheets ?? []) {
+    const t = s.properties?.title;
+    const id = s.properties?.sheetId;
+    if (typeof t === "string" && typeof id === "number") map[t] = id;
+  }
+  globalCache[cacheKey] = map;
+  return map[title];
 }
 
 export async function readSheet(range: string) {
@@ -89,7 +134,10 @@ export async function readSheet(range: string) {
   );
   if (!res.ok) {
     const text = await res.text().catch(() => "");
-    throw new Error(`Sheets read error (${res.status}): ${text.slice(0, 300)}`);
+    const hint = hintFromGoogleErrorText(text);
+    throw new Error(
+      `Sheets read error (${res.status}): ${text.slice(0, 300)}${hint ? ` — ${hint}` : ""}`
+    );
   }
   const json = (await res.json()) as { values?: (string | number | boolean)[][] };
   return json.values ?? [];
@@ -106,7 +154,60 @@ export async function appendSheet(range: string, rows: (string | number | boolea
   );
   if (!res.ok) {
     const text = await res.text().catch(() => "");
-    throw new Error(`Sheets append error (${res.status}): ${text.slice(0, 300)}`);
+    const hint = hintFromGoogleErrorText(text);
+    throw new Error(
+      `Sheets append error (${res.status}): ${text.slice(0, 300)}${hint ? ` — ${hint}` : ""}`
+    );
   }
 }
 
+export async function writeSheet(range: string, rows: (string | number | boolean | null)[][]) {
+  const res = await sheetsFetch(`/values/${encodeURIComponent(range)}?valueInputOption=RAW`, {
+    method: "PUT",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ values: rows })
+  });
+  if (!res.ok) {
+    const text = await res.text().catch(() => "");
+    const hint = hintFromGoogleErrorText(text);
+    throw new Error(
+      `Sheets write error (${res.status}): ${text.slice(0, 300)}${hint ? ` — ${hint}` : ""}`
+    );
+  }
+}
+
+export async function deleteSheetRow(sheetTitle: string, rowNumber1Based: number) {
+  const sheetId = await getSheetIdByTitle(sheetTitle);
+  if (typeof sheetId !== "number") throw new Error(`Sheet not found: ${sheetTitle}`);
+  if (rowNumber1Based < 2) throw new Error("Refusing to delete header row.");
+
+  const startIndex = rowNumber1Based - 1; // 0-based
+  const endIndex = rowNumber1Based; // exclusive
+
+  const res = await sheetsFetch(`:batchUpdate`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      requests: [
+        {
+          deleteDimension: {
+            range: {
+              sheetId,
+              dimension: "ROWS",
+              startIndex,
+              endIndex
+            }
+          }
+        }
+      ]
+    })
+  });
+
+  if (!res.ok) {
+    const text = await res.text().catch(() => "");
+    const hint = hintFromGoogleErrorText(text);
+    throw new Error(
+      `Sheets delete row error (${res.status}): ${text.slice(0, 300)}${hint ? ` — ${hint}` : ""}`
+    );
+  }
+}

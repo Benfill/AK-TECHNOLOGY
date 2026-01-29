@@ -1,0 +1,32 @@
+"use client";
+
+import { useState } from "react";
+
+export default function NewsletterForm() {
+  const [sent, setSent] = useState(false);
+
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setSent(true);
+  }
+
+  return (
+    <form onSubmit={onSubmit} className="flex flex-col gap-3 sm:flex-row">
+      <input
+        name="email"
+        type="email"
+        required
+        placeholder="Your email"
+        className="h-11 flex-1 rounded-xl border border-slate-300 bg-white px-3 text-sm outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
+      />
+      <button
+        type="submit"
+        className="inline-flex h-11 items-center justify-center rounded-xl bg-brand-500 px-5 text-sm font-medium text-white hover:bg-brand-700"
+      >
+        Subscribe
+      </button>
+      {sent ? <p className="text-sm font-medium text-emerald-700">Subscribed.</p> : null}
+    </form>
+  );
+}
+
