@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-500: 28 118 186; /* #1C76BA */
+  --brand-700: 14 79 119; /* #0E4F77 */
+  --page-bg: 246 249 254; /* #f6f9fe */
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  color: #0b1220;
+  background: rgb(var(--page-bg));
+}
+
