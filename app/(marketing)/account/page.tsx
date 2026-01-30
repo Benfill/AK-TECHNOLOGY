@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { onAuthStateChanged, signOut } from "firebase/auth";
-import { getFirebaseAuth } from "@/lib/firebaseClient";
+import { firebaseClientEnabled, getFirebaseAuth } from "@/lib/firebaseClient";
 import AuthCard from "@/components/auth/AuthCard";
 import FirebaseAuthForm from "@/components/auth/FirebaseAuthForm";
 import { useLang } from "@/components/i18n/useLang";
@@ -11,6 +11,7 @@ import { useLang } from "@/components/i18n/useLang";
 export default function AccountPage() {
   const { lang } = useLang();
   const [email, setEmail] = useState<string | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -21,6 +22,31 @@ export default function AccountPage() {
     });
     return () => unsub();
   }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    async function checkAdmin() {
+      try {
+        if (!firebaseClientEnabled()) return;
+        const auth = getFirebaseAuth();
+        const u = auth.currentUser;
+        if (!u) return;
+        const idToken = await u.getIdToken();
+        const res = await fetch("/api/admin/session", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ idToken })
+        });
+        if (!cancelled && res.ok) setIsAdmin(true);
+      } catch {
+        // ignore
+      }
+    }
+    if (email) checkAdmin();
+    return () => {
+      cancelled = true;
+    };
+  }, [email]);
 
   async function logout() {
     await signOut(getFirebaseAuth());
@@ -79,6 +105,14 @@ export default function AccountPage() {
           >
             {lang === "fr" ? "Voir les services →" : "Browse services →"}
           </Link>
+          {isAdmin ? (
+            <Link
+              href="/admin/dashboard"
+              className="rounded-2xl border border-brand-200 bg-brand-50 p-5 text-sm font-semibold text-brand-800 hover:border-brand-300"
+            >
+              Dashboard →
+            </Link>
+          ) : null}
         </div>
 
         <button

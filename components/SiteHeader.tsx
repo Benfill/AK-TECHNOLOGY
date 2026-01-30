@@ -8,6 +8,8 @@ import { usePathname } from "next/navigation";
 import { useLang } from "@/components/i18n/useLang";
 import { t, type I18nKey } from "@/lib/i18n/shared";
 import { SITE } from "@/lib/site";
+import { firebaseClientEnabled, getFirebaseAuth } from "@/lib/firebaseClient";
+import { onAuthStateChanged } from "firebase/auth";
 
 type Category = { id: string; name: string; kind: "product" | "service" | "both" };
 
@@ -41,7 +43,34 @@ export default function SiteHeader() {
 
       if (cancelled) return;
       setCategories(catsRes?.categories && Array.isArray(catsRes.categories) ? catsRes.categories : []);
-      setAdmin(Boolean(adminRes?.admin));
+      const isAdminCookie = Boolean(adminRes?.admin);
+      setAdmin(isAdminCookie);
+
+      // If user is signed in with Firebase on the front-office,
+      // try to upgrade to admin session cookie (so "Dashboard" appears).
+      if (!isAdminCookie) {
+        try {
+          if (!firebaseClientEnabled()) return;
+          const auth = getFirebaseAuth();
+          const unsub = onAuthStateChanged(auth, async (u) => {
+            unsub();
+            if (!u) return;
+            try {
+              const idToken = await u.getIdToken();
+              const res = await fetch("/api/admin/session", {
+                method: "POST",
+                headers: { "content-type": "application/json" },
+                body: JSON.stringify({ idToken })
+              });
+              if (res.ok) setAdmin(true);
+            } catch {
+              // ignore
+            }
+          });
+        } catch {
+          // ignore
+        }
+      }
     }
     load();
     return () => {
