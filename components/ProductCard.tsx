@@ -14,6 +14,24 @@ function CategoryPill({ category }: { category: string | null }) {
   );
 }
 
+function StockPill({ quantity }: { quantity: number }) {
+  const { lang } = useLang();
+  return (
+    <span
+      className={[
+        "rounded-full px-2.5 py-1 text-xs font-semibold",
+        quantity <= 0
+          ? "bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-200"
+          : quantity <= 5
+            ? "bg-amber-50 text-amber-800 dark:bg-amber-950/35 dark:text-amber-100"
+            : "bg-emerald-50 text-emerald-800 dark:bg-emerald-950/35 dark:text-emerald-100"
+      ].join(" ")}
+    >
+      {quantity <= 0 ? t(lang, "stock_outOfStock") : `${t(lang, "stock_inStock")} · ${quantity}`}
+    </span>
+  );
+}
+
 export default function ProductCard({
   product,
   className
@@ -47,7 +65,10 @@ export default function ProductCard({
           <h3 className="text-base font-semibold text-slate-900 group-hover:text-brand-700 dark:text-slate-50 dark:group-hover:text-brand-100">
             {product.name}
           </h3>
-          <CategoryPill category={product.category} />
+          <div className="flex flex-col items-end gap-2">
+            <CategoryPill category={product.category} />
+            <StockPill quantity={product.quantity} />
+          </div>
         </div>
         <p className="mt-2 line-clamp-3 text-sm text-slate-600 dark:text-slate-300">{product.shortDescription}</p>
         <p className="mt-4 text-sm font-medium text-brand-500 group-hover:text-brand-700 dark:group-hover:text-brand-100">

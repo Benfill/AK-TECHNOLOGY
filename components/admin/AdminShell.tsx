@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { logoutAction } from "@/app/(admin)/admin/(protected)/actions";
 import AdminSidebar from "@/components/admin/AdminSidebar";
+import ThemeToggle from "@/components/ThemeToggle";
+import LanguageToggle from "@/components/LanguageToggle";
 
 const NAV = [
   { href: "/admin/dashboard", label: "Dashboard" },
@@ -44,6 +46,8 @@ export default function AdminShell({
           </div>
           <div className="flex items-center gap-2">
             {actions}
+            <LanguageToggle />
+            <ThemeToggle />
             <Link
               href="/"
               className="hidden h-10 items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 hover:border-slate-400 md:inline-flex dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-slate-600"

@@ -64,14 +64,16 @@ export default async function AdminCategoriesPage() {
                   Edit
                 </Link>
                 <ConfirmActionForm action={deleteCategoryAction} confirmText="Delete this category?">
-                  <input type="hidden" name="id" value={c.id} />
                   {({ busy }) => (
-                    <button
-                      disabled={busy}
-                      className="inline-flex h-9 items-center justify-center rounded-xl border border-rose-200 bg-rose-50 px-3 text-sm font-medium text-rose-700 hover:border-rose-300 disabled:cursor-not-allowed disabled:opacity-70 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-200"
-                    >
-                      {busy ? "Deleting…" : "Delete"}
-                    </button>
+                    <>
+                      <input type="hidden" name="id" value={c.id} />
+                      <button
+                        disabled={busy}
+                        className="inline-flex h-9 items-center justify-center rounded-xl border border-rose-200 bg-rose-50 px-3 text-sm font-medium text-rose-700 hover:border-rose-300 disabled:cursor-not-allowed disabled:opacity-70 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-200"
+                      >
+                        {busy ? "Deleting…" : "Delete"}
+                      </button>
+                    </>
                   )}
                 </ConfirmActionForm>
                 <Link

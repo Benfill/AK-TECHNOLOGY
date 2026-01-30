@@ -9,7 +9,7 @@ export default function SectionHeading({
 }) {
   return (
     <div>
-      {eyebrow ? <p className="text-xs font-semibold text-brand-500">{eyebrow}</p> : null}
+      {eyebrow ? <p className="text-xs font-semibold text-brand-600 dark:text-brand-200">{eyebrow}</p> : null}
       <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-50">
         {title}
       </h2>

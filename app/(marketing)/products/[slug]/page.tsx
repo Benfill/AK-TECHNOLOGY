@@ -60,11 +60,25 @@ export default async function ProductPage({ params }: { params: { slug: string }
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <h1 className="text-3xl font-semibold text-slate-900 dark:text-slate-50">{product.name}</h1>
-              {product.category ? (
-                <span className="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700 dark:bg-brand-500/15 dark:text-brand-100">
-                  {product.category}
+              <div className="flex flex-wrap items-center gap-2">
+                {product.category ? (
+                  <span className="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700 dark:bg-brand-500/15 dark:text-brand-100">
+                    {product.category}
+                  </span>
+                ) : null}
+                <span
+                  className={[
+                    "rounded-full px-3 py-1 text-xs font-semibold",
+                    product.quantity <= 0
+                      ? "bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-200"
+                      : product.quantity <= 5
+                        ? "bg-amber-50 text-amber-800 dark:bg-amber-950/35 dark:text-amber-100"
+                        : "bg-emerald-50 text-emerald-800 dark:bg-emerald-950/35 dark:text-emerald-100"
+                  ].join(" ")}
+                >
+                  {product.quantity <= 0 ? tt("stock_outOfStock") : `${tt("stock_inStock")} · ${product.quantity}`}
                 </span>
-              ) : null}
+              </div>
             </div>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{product.shortDescription}</p>
 
@@ -86,9 +100,7 @@ export default async function ProductPage({ params }: { params: { slug: string }
         <aside className="lg:col-span-2">
           <div className="sticky top-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
             <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-50">{tt("product_quoteTitle")}</h2>
-            <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-              {tt("product_quoteDesc")}
-            </p>
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{tt("product_quoteDesc")}</p>
             <div className="mt-5">
               <LeadForm productId={product.id} />
             </div>

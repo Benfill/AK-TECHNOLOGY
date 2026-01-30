@@ -299,3 +299,54 @@ export async function deleteProduct(id: string) {
   await deleteSheetRow("Products", row);
   return true;
 }
+
+export async function decrementProductStock(productId: string, quantity: number) {
+  if (!Number.isFinite(quantity) || quantity <= 0) throw new Error("Invalid quantity.");
+
+  const row = await findProductRowById(productId);
+  if (!row) throw new Error("Product not found.");
+
+  const existing = await readSheet(`Products!A${row}:K${row}`);
+  const r = existing[0] ?? [];
+
+  const id = asString(r[0]);
+  const slug = asString(r[1]);
+  const name = asString(r[2]);
+  const shortDescription = asString(r[3]);
+  const description = asString(r[4]);
+  const imageUrl = asString(r[5]);
+  const category = asString(r[6]);
+  const currentQty = Math.max(0, Math.floor(asNumber(r[7] ?? 0)));
+  const price = asMoney(r[8]);
+
+  if (currentQty < quantity) throw new Error("Out of stock.");
+
+  const createdAt = asString(r[9]) || nowIso();
+  const updatedAt = nowIso();
+  const nextQty = currentQty - quantity;
+
+  const newRow = [
+    id,
+    slug,
+    name,
+    shortDescription,
+    description,
+    imageUrl,
+    category,
+    nextQty,
+    price ?? "",
+    createdAt,
+    updatedAt
+  ];
+
+  await writeSheet(`Products!A${row}:K${row}`, [newRow]);
+
+  return {
+    id,
+    slug,
+    name,
+    category: category || null,
+    quantity: nextQty,
+    price
+  };
+}

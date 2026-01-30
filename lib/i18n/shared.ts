@@ -177,6 +177,9 @@ export const DICT = {
     form_failedTitle: "Échec",
     form_failedDesc: "Une erreur est survenue.",
 
+    stock_inStock: "En stock",
+    stock_outOfStock: "Rupture de stock",
+
     footer_company: "Entreprise",
     footer_catalog: "Catalogue",
     footer_social: "Réseaux",
@@ -370,6 +373,9 @@ export const DICT = {
     form_sentDesc: "We’ll reply soon.",
     form_failedTitle: "Failed",
     form_failedDesc: "Something went wrong.",
+
+    stock_inStock: "In stock",
+    stock_outOfStock: "Out of stock",
 
     footer_company: "Company",
     footer_catalog: "Catalog",

@@ -335,7 +335,7 @@ export default async function HomePage() {
                 <p className="text-sm font-semibold text-slate-900 dark:text-slate-50">{c.name}</p>
               </div>
               <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{c.description}</p>
-              <p className="mt-4 text-sm font-medium text-brand-500">{tt("home_explore")}</p>
+              <p className="mt-4 text-sm font-medium text-brand-600 dark:text-brand-200">{tt("home_explore")}</p>
             </Link>
           ))}
         </div>
@@ -419,7 +419,10 @@ export default async function HomePage() {
             title={tt("home_servicesTitle")}
             description={tt("home_servicesDesc")}
           />
-          <Link href="/services" className="text-sm font-medium text-brand-500 hover:text-brand-700">
+          <Link
+            href="/services"
+            className="text-sm font-medium text-brand-600 hover:text-brand-800 dark:text-brand-200 dark:hover:text-brand-100"
+          >
             {tt("home_viewAll")}
           </Link>
         </div>
@@ -444,7 +447,10 @@ export default async function HomePage() {
               title={tt("home_featuredTitle")}
               description={tt("home_featuredDesc")}
             />
-            <Link href="/products" className="text-sm font-medium text-brand-500 hover:text-brand-700">
+            <Link
+              href="/products"
+              className="text-sm font-medium text-brand-600 hover:text-brand-800 dark:text-brand-200 dark:hover:text-brand-100"
+            >
               {tt("home_viewAll")}
             </Link>
           </div>

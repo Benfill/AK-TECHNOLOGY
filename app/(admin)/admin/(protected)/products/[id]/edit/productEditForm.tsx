@@ -47,6 +47,37 @@ export default function ProductEditForm({
         </div>
       </div>
 
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-1">
+          <label className="text-xs font-medium text-slate-700 dark:text-slate-200" htmlFor="quantity">
+            Quantity
+          </label>
+          <input
+            id="quantity"
+            name="quantity"
+            type="number"
+            min={0}
+            step={1}
+            required
+            defaultValue={product.quantity}
+            className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+          />
+        </div>
+        <div className="grid gap-1">
+          <label className="text-xs font-medium text-slate-700 dark:text-slate-200" htmlFor="price">
+            Price (optional)
+          </label>
+          <input
+            id="price"
+            name="price"
+            inputMode="decimal"
+            defaultValue={product.price ?? ""}
+            className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            placeholder="e.g. 1999.00"
+          />
+        </div>
+      </div>
+
       <div className="grid gap-1">
         <label className="text-xs font-medium text-slate-700 dark:text-slate-200" htmlFor="category">
           Category

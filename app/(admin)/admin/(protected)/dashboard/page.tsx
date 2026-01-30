@@ -69,7 +69,8 @@ export default async function AdminDashboardPage() {
       <div className="mb-6 rounded-3xl border border-slate-200 bg-white/85 p-5 text-sm text-slate-700 shadow-sm dark:border-slate-800 dark:bg-slate-900/70 dark:text-slate-200">
         <span className="font-semibold">Quick setup:</span> Make sure your Google Sheet has tabs{" "}
         <span className="font-semibold">Products</span>, <span className="font-semibold">Services</span>,{" "}
-        <span className="font-semibold">Categories</span>.
+        <span className="font-semibold">Categories</span>, <span className="font-semibold">Leads</span>,{" "}
+        <span className="font-semibold">Contacts</span>.
       </div>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         <StatCard label="Products" value={products.length} href="/admin/products" />

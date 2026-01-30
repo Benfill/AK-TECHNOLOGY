@@ -11,7 +11,7 @@ export default function BrandMarquee({ brands }: { brands: Brand[] }) {
           {items.map((b, idx) => (
             <div
               key={`${b.name}-${idx}`}
-              className="group flex h-14 min-w-[180px] items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 px-4 text-slate-800 transition hover:border-slate-300 hover:bg-white dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100 dark:hover:border-slate-700 dark:hover:bg-slate-900"
+              className="group flex h-14 min-w-[180px] items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 px-4 text-slate-800 transition hover:border-slate-300 hover:bg-white dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-100 dark:hover:border-slate-700 dark:hover:bg-slate-900"
             >
               <Image
                 src={b.logoSrc}
@@ -19,7 +19,7 @@ export default function BrandMarquee({ brands }: { brands: Brand[] }) {
                 width={160}
                 height={48}
                 unoptimized
-                className="h-7 w-auto opacity-75 grayscale transition group-hover:opacity-100 group-hover:grayscale-0"
+                className="h-7 w-auto opacity-80 grayscale transition group-hover:opacity-100 group-hover:grayscale-0 dark:opacity-90"
               />
             </div>
           ))}
