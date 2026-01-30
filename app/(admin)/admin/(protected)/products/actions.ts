@@ -12,6 +12,10 @@ const CreateProductSchema = z.object({
   name: z.string().min(2).max(120),
   slug: z.string().max(160).optional(),
   category: z.string().min(1).max(60),
+  quantity: z.coerce.number().int().min(0).max(1_000_000),
+  price: z
+    .preprocess((v) => (typeof v === "string" && v.trim() === "" ? undefined : v), z.coerce.number().min(0))
+    .optional(),
   shortDescription: z.string().min(3).max(240),
   description: z.string().min(10).max(5000),
   imageUrl: z.string().url().max(500).optional().or(z.literal(""))
@@ -27,6 +31,8 @@ function labelForPath(path: (string | number)[]) {
     name: "Name",
     slug: "Slug",
     category: "Category",
+    quantity: "Quantity",
+    price: "Price",
     shortDescription: "Short description",
     description: "Description",
     imageUrl: "Image URL"
@@ -41,6 +47,8 @@ export async function createProductAction(_prevState: CreateProductState, formDa
     name: String(formData.get("name") ?? ""),
     slug: String(formData.get("slug") ?? ""),
     category: String(formData.get("category") ?? ""),
+    quantity: formData.get("quantity"),
+    price: formData.get("price"),
     shortDescription: String(formData.get("shortDescription") ?? ""),
     description: String(formData.get("description") ?? ""),
     imageUrl: String(formData.get("imageUrl") ?? "")
@@ -63,6 +71,8 @@ export async function createProductAction(_prevState: CreateProductState, formDa
       name: parsed.data.name,
       slug: finalSlug,
       category: parsed.data.category.trim(),
+      quantity: parsed.data.quantity,
+      price: parsed.data.price ?? null,
       shortDescription: parsed.data.shortDescription,
       description: parsed.data.description,
       imageUrl: parsed.data.imageUrl ? parsed.data.imageUrl : null
@@ -83,6 +93,8 @@ export async function updateProductAction(_prevState: CreateProductState, formDa
     name: String(formData.get("name") ?? ""),
     slug: String(formData.get("slug") ?? ""),
     category: String(formData.get("category") ?? ""),
+    quantity: formData.get("quantity"),
+    price: formData.get("price"),
     shortDescription: String(formData.get("shortDescription") ?? ""),
     description: String(formData.get("description") ?? ""),
     imageUrl: String(formData.get("imageUrl") ?? "")
@@ -106,6 +118,8 @@ export async function updateProductAction(_prevState: CreateProductState, formDa
       name: parsed.data.name,
       slug: finalSlug,
       category: parsed.data.category.trim(),
+      quantity: parsed.data.quantity,
+      price: parsed.data.price ?? null,
       shortDescription: parsed.data.shortDescription,
       description: parsed.data.description,
       imageUrl: parsed.data.imageUrl ? parsed.data.imageUrl : null
