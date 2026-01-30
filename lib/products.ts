@@ -7,6 +7,8 @@ export type Product = {
   slug: string;
   name: string;
   category: string | null;
+  quantity: number;
+  price: number | null;
   shortDescription: string;
   description: string;
   imageUrl: string | null;
@@ -21,6 +23,22 @@ function asString(v: unknown) {
 
 function nowIso() {
   return new Date().toISOString();
+}
+
+function asNumber(v: unknown) {
+  if (v === null || v === undefined) return 0;
+  if (typeof v === "number" && Number.isFinite(v)) return v;
+  const n = Number(String(v).trim());
+  return Number.isFinite(n) ? n : 0;
+}
+
+function asMoney(v: unknown) {
+  if (v === null || v === undefined) return null;
+  if (typeof v === "number" && Number.isFinite(v)) return v;
+  const s = String(v).trim();
+  if (!s.length) return null;
+  const n = Number(s);
+  return Number.isFinite(n) ? n : null;
 }
 
 function parseProducts(values: unknown[][]): Product[] {
@@ -43,8 +61,10 @@ function parseProducts(values: unknown[][]): Product[] {
   const iDesc = idx("description", 4);
   const iImage = idx("imageurl", 5);
   const iCategory = idx("category", -1);
-  const iCreatedAt = idx("createdat", iCategory >= 0 ? 7 : 6);
-  const iUpdatedAt = idx("updatedat", iCategory >= 0 ? 8 : 7);
+  const iQuantity = idx("quantity", -1);
+  const iPrice = idx("price", -1);
+  const iCreatedAt = idx("createdat", iCategory >= 0 ? (iQuantity >= 0 || iPrice >= 0 ? 9 : 7) : 6);
+  const iUpdatedAt = idx("updatedat", iCategory >= 0 ? (iQuantity >= 0 || iPrice >= 0 ? 10 : 8) : 7);
 
   const looksLikeIso = (v: unknown) => {
     const s = asString(v);
@@ -62,6 +82,8 @@ function parseProducts(values: unknown[][]): Product[] {
       const rawRow = row ?? [];
 
       let category = iCategory >= 0 ? rawRow[iCategory] : "";
+      let quantity = iQuantity >= 0 ? rawRow[iQuantity] : "";
+      let price = iPrice >= 0 ? rawRow[iPrice] : "";
       let createdAt = rawRow[iCreatedAt];
       let updatedAt = rawRow[iUpdatedAt];
 
@@ -75,11 +97,28 @@ function parseProducts(values: unknown[][]): Product[] {
         updatedAt = rawRow[8];
       }
 
+      // Newer sheet variants may include quantity + price:
+      // id,slug,name,short,desc,image,category,quantity,price,createdAt,updatedAt
+      if (
+        (iQuantity < 0 || iPrice < 0) &&
+        rawRow.length >= 11 &&
+        looksLikeIso(rawRow[9]) &&
+        looksLikeIso(rawRow[10])
+      ) {
+        category = rawRow[6];
+        quantity = rawRow[7];
+        price = rawRow[8];
+        createdAt = rawRow[9];
+        updatedAt = rawRow[10];
+      }
+
       const p: Product = {
         id: asString(id),
         slug: asString(slug),
         name: asString(name),
         category: asString(category) || null,
+        quantity: Math.max(0, Math.floor(asNumber(quantity))),
+        price: asMoney(price),
         shortDescription: asString(shortDescription),
         description: asString(description),
         imageUrl: asString(imageUrl) || null,
@@ -97,7 +136,7 @@ function parseProducts(values: unknown[][]): Product[] {
 
 export async function getAllProducts() {
   noStore();
-  const values = await readSheet("Products!A1:I");
+  const values = await readSheet("Products!A1:K");
   const products = parseProducts(values);
   return products.sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
 }
@@ -162,6 +201,8 @@ export async function createProduct(input: {
   name: string;
   slug: string;
   category?: string | null;
+  quantity: number;
+  price?: number | null;
   shortDescription: string;
   description: string;
   imageUrl?: string | null;
@@ -185,17 +226,21 @@ export async function createProduct(input: {
     input.description,
     input.imageUrl ?? "",
     input.category ?? "",
+    Math.max(0, Math.floor(input.quantity)),
+    input.price ?? "",
     createdAt,
     updatedAt
   ];
 
-  await appendSheet("Products!A1:I", [row]);
+  await appendSheet("Products!A1:K", [row]);
 
   return {
     id,
     slug: candidate,
     name: input.name,
     category: input.category ?? null,
+    quantity: Math.max(0, Math.floor(input.quantity)),
+    price: input.price ?? null,
     shortDescription: input.shortDescription,
     description: input.description,
     imageUrl: input.imageUrl ?? null,
@@ -216,6 +261,8 @@ export async function updateProduct(input: {
   name: string;
   slug: string;
   category?: string | null;
+  quantity: number;
+  price?: number | null;
   shortDescription: string;
   description: string;
   imageUrl?: string | null;
@@ -223,9 +270,9 @@ export async function updateProduct(input: {
   const row = await findProductRowById(input.id);
   if (!row) throw new Error("Product not found.");
 
-  const existing = await readSheet(`Products!A${row}:I${row}`);
+  const existing = await readSheet(`Products!A${row}:K${row}`);
   const existingRow = existing[0] ?? [];
-  const createdAt = asString(existingRow[7] ?? existingRow[6] ?? "") || nowIso();
+  const createdAt = asString(existingRow[9] ?? existingRow[7] ?? existingRow[6] ?? "") || nowIso();
 
   const updatedAt = nowIso();
   const newRow = [
@@ -236,11 +283,13 @@ export async function updateProduct(input: {
     input.description,
     input.imageUrl ?? "",
     input.category ?? "",
+    Math.max(0, Math.floor(input.quantity)),
+    input.price ?? "",
     createdAt,
     updatedAt
   ];
 
-  await writeSheet(`Products!A${row}:I${row}`, [newRow]);
+  await writeSheet(`Products!A${row}:K${row}`, [newRow]);
   return true;
 }
 

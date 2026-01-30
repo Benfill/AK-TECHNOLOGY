@@ -47,10 +47,9 @@ export default function SeedButton() {
       type="button"
       onClick={onClick}
       disabled={loading}
-      className="inline-flex h-10 items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-sm font-medium text-slate-800 hover:border-slate-400 disabled:cursor-not-allowed disabled:opacity-70"
+      className="inline-flex h-10 items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-sm font-medium text-slate-800 hover:border-slate-400 disabled:cursor-not-allowed disabled:opacity-70 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:hover:border-slate-600"
     >
       {loading ? "Seeding…" : "Seed demo data"}
     </button>
   );
 }
-

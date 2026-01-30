@@ -24,7 +24,7 @@ function asString(v: unknown) {
 }
 
 async function findProductById(productId: string) {
-  const values = await readSheet("Products!A1:I");
+  const values = await readSheet("Products!A1:K");
   const header = values[0] ?? [];
   const hasHeader = asString(header?.[0]).toLowerCase().includes("id");
   const rows = hasHeader ? values.slice(1) : values;

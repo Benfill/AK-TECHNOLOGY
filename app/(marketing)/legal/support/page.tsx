@@ -5,9 +5,9 @@ export const dynamic = "force-dynamic";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-      <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
-      <div className="mt-3 text-sm leading-relaxed text-slate-700">{children}</div>
+    <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-50">{title}</h2>
+      <div className="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-200">{children}</div>
     </section>
   );
 }
@@ -22,10 +22,10 @@ export default function SupportPage() {
   return (
     <main className="space-y-6">
       <div>
-        <h1 className="text-3xl font-semibold text-slate-900">
+        <h1 className="text-3xl font-semibold text-slate-900 dark:text-slate-50">
           {lang === "fr" ? "Support client" : "Customer Support"}
         </h1>
-        <p className="mt-2 text-sm text-slate-600">
+        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
           {lang === "fr"
             ? "Informations de contact, horaires et réseaux sociaux."
             : "Contact details, business hours, and social links."}
@@ -95,4 +95,3 @@ export default function SupportPage() {
     </main>
   );
 }
-

@@ -4,6 +4,7 @@ import { useFormState } from "react-dom";
 import type { Category } from "@/lib/categories";
 import type { CreateCategoryState } from "../../actions";
 import { updateCategoryAction } from "../../actions";
+import SubmitButton from "@/components/ui/SubmitButton";
 
 const initial: CreateCategoryState = undefined;
 
@@ -16,7 +17,7 @@ export default function CategoryEditForm({ category }: { category: Category }) {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="grid gap-1">
-          <label className="text-xs font-medium text-slate-700" htmlFor="name">
+          <label className="text-xs font-medium text-slate-700 dark:text-slate-200" htmlFor="name">
             Name
           </label>
           <input
@@ -24,24 +25,24 @@ export default function CategoryEditForm({ category }: { category: Category }) {
             name="name"
             required
             defaultValue={category.name}
-            className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
+            className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
           />
         </div>
         <div className="grid gap-1">
-          <label className="text-xs font-medium text-slate-700" htmlFor="slug">
+          <label className="text-xs font-medium text-slate-700 dark:text-slate-200" htmlFor="slug">
             Slug (optional)
           </label>
           <input
             id="slug"
             name="slug"
             defaultValue={category.slug}
-            className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
+            className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
           />
         </div>
       </div>
 
       <div className="grid gap-1">
-        <label className="text-xs font-medium text-slate-700" htmlFor="kind">
+        <label className="text-xs font-medium text-slate-700 dark:text-slate-200" htmlFor="kind">
           Applies to
         </label>
         <select
@@ -49,7 +50,7 @@ export default function CategoryEditForm({ category }: { category: Category }) {
           name="kind"
           required
           defaultValue={category.kind}
-          className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
+          className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
         >
           <option value="product">Products</option>
           <option value="service">Services</option>
@@ -58,23 +59,20 @@ export default function CategoryEditForm({ category }: { category: Category }) {
       </div>
 
       <div className="grid gap-1">
-        <label className="text-xs font-medium text-slate-700" htmlFor="description">
+        <label className="text-xs font-medium text-slate-700 dark:text-slate-200" htmlFor="description">
           Description (optional)
         </label>
         <input
           id="description"
           name="description"
           defaultValue={category.description ?? ""}
-          className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
+          className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
         />
       </div>
 
-      <button className="inline-flex h-11 items-center justify-center rounded-xl bg-brand-500 px-5 text-sm font-semibold text-white hover:bg-brand-700">
-        Save changes
-      </button>
+      <SubmitButton pendingText="Saving…">Save changes</SubmitButton>
 
-      {state?.error ? <p className="text-sm font-medium text-red-700">{state.error}</p> : null}
+      {state?.error ? <p className="text-sm font-medium text-red-700 dark:text-rose-300">{state.error}</p> : null}
     </form>
   );
 }
-

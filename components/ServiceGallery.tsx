@@ -58,7 +58,7 @@ export default function ServiceGallery({
             "h-9 rounded-xl border px-3 text-sm font-medium transition",
             active === ALL
               ? "border-brand-500 bg-brand-500 text-white"
-              : "border-slate-300 bg-white text-slate-800 hover:border-slate-400"
+              : "border-slate-300 bg-white text-slate-800 hover:border-slate-400 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:hover:border-slate-600"
           ].join(" ")}
         >
           {tt("gallery_all")}
@@ -72,7 +72,7 @@ export default function ServiceGallery({
               "h-9 rounded-xl border px-3 text-sm font-medium transition",
               active === c
                 ? "border-brand-500 bg-brand-500 text-white"
-                : "border-slate-300 bg-white text-slate-800 hover:border-slate-400"
+                : "border-slate-300 bg-white text-slate-800 hover:border-slate-400 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:hover:border-slate-600"
             ].join(" ")}
           >
             {c}
@@ -82,7 +82,7 @@ export default function ServiceGallery({
 
       <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.length === 0 ? (
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-600 shadow-sm sm:col-span-2 lg:col-span-3">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-600 shadow-sm sm:col-span-2 lg:col-span-3 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
             {tt("gallery_noServices")}
           </div>
         ) : (

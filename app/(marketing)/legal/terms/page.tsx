@@ -10,15 +10,15 @@ export default function TermsPage() {
   return (
     <main className="space-y-6">
       <div>
-        <h1 className="text-3xl font-semibold text-slate-900">
+        <h1 className="text-3xl font-semibold text-slate-900 dark:text-slate-50">
           {lang === "fr" ? "Conditions d’utilisation" : "Terms of Service"}
         </h1>
-        <p className="mt-2 text-sm text-slate-600">
+        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
           {lang === "fr" ? "Règles et conditions d’utilisation du site." : "Rules for using the website."}
         </p>
       </div>
 
-      <div className="prose prose-slate max-w-none rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div className="prose prose-slate max-w-none rounded-3xl border border-slate-200 bg-white p-6 text-slate-700 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200">
         {lang === "fr" ? (
           <>
             <h2>Introduction</h2>
@@ -132,4 +132,3 @@ export default function TermsPage() {
     </main>
   );
 }
-

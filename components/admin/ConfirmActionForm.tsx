@@ -8,7 +8,7 @@ export default function ConfirmActionForm({
   confirmText = "Are you sure?"
 }: {
   action: (formData: FormData) => void | Promise<void>;
-  children: React.ReactNode;
+  children: React.ReactNode | ((args: { busy: boolean }) => React.ReactNode);
   confirmText?: string;
 }) {
   const [busy, setBusy] = useState(false);
@@ -26,8 +26,7 @@ export default function ConfirmActionForm({
         }
       }}
     >
-      {children}
+      {typeof children === "function" ? children({ busy }) : children}
     </form>
   );
 }
-

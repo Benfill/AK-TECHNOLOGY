@@ -21,7 +21,7 @@ export default function NewsletterForm() {
         type="email"
         required
         placeholder={tt("newsletter_placeholder")}
-        className="h-11 flex-1 rounded-xl border border-slate-300 bg-white px-3 text-sm outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
+        className="h-11 flex-1 rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none placeholder:text-slate-500 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500"
       />
       <button
         type="submit"
@@ -29,7 +29,7 @@ export default function NewsletterForm() {
       >
         {tt("newsletter_subscribe")}
       </button>
-      {sent ? <p className="text-sm font-medium text-emerald-700">{tt("newsletter_subscribed")}</p> : null}
+      {sent ? <p className="text-sm font-medium text-emerald-700 dark:text-emerald-300">{tt("newsletter_subscribed")}</p> : null}
     </form>
   );
 }

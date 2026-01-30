@@ -24,17 +24,18 @@ export async function POST(req: Request) {
   const id = crypto.randomUUID();
   const createdAt = new Date().toISOString();
 
-  await appendSheet("Contacts!A1:F", [
+  // Columns: id,name,email,phone,message,createdAt,status
+  await appendSheet("Contacts!A1:G", [
     [
       id,
       parsed.data.name.trim(),
       parsed.data.email.trim(),
       normalizeOptional(parsed.data.phone),
       parsed.data.message.trim(),
-      createdAt
+      createdAt,
+      "new"
     ]
   ]);
 
   return NextResponse.json({ ok: true });
 }
-

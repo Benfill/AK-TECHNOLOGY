@@ -11,7 +11,7 @@ export type CreateServiceState = { error?: string } | undefined;
 const Schema = z.object({
   name: z.string().min(2).max(120),
   slug: z.string().max(160).optional(),
-  category: z.string().max(60).optional(),
+  category: z.string().min(1).max(60),
   shortDescription: z.string().min(3).max(240),
   description: z.string().min(10).max(5000),
   imageUrl: z.string().url().max(500).optional().or(z.literal(""))
@@ -40,7 +40,7 @@ export async function createServiceAction(_prev: CreateServiceState, formData: F
     await createService({
       name: parsed.data.name,
       slug: finalSlug,
-      category: parsed.data.category?.trim().length ? parsed.data.category.trim() : null,
+      category: parsed.data.category.trim(),
       shortDescription: parsed.data.shortDescription,
       description: parsed.data.description,
       imageUrl: parsed.data.imageUrl ? parsed.data.imageUrl : null
@@ -76,7 +76,7 @@ export async function updateServiceAction(_prev: CreateServiceState, formData: F
       id: parsed.data.id,
       name: parsed.data.name,
       slug: finalSlug,
-      category: parsed.data.category?.trim().length ? parsed.data.category.trim() : null,
+      category: parsed.data.category.trim(),
       shortDescription: parsed.data.shortDescription,
       description: parsed.data.description,
       imageUrl: parsed.data.imageUrl ? parsed.data.imageUrl : null

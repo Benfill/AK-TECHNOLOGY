@@ -217,34 +217,34 @@ export default async function HomePage() {
 
   return (
     <main>
-      <section id="hero" className="relative overflow-hidden border-b border-slate-200 bg-white">
+      <section id="hero" className="relative overflow-hidden border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
         <HeroFX />
         <div className="mx-auto max-w-6xl px-6 py-16">
           <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-brand-500/20 bg-white/70 px-3 py-1 text-xs font-semibold text-brand-700 shadow-sm backdrop-blur">
+              <div className="inline-flex items-center gap-2 rounded-full border border-brand-500/20 bg-white/70 px-3 py-1 text-xs font-semibold text-brand-700 shadow-sm backdrop-blur dark:bg-slate-950/60 dark:text-brand-100">
                 <Icon name="spark" className="h-4 w-4" />
                 {tt("home_badge")}
               </div>
-              <h1 className="mt-4 text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
+              <h1 className="mt-4 text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl dark:text-slate-50">
                 {tt("home_heroTitle")}
               </h1>
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600">
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
                 {tt("home_heroDesc")}
               </p>
 
               <div className="mt-6 grid gap-3 sm:grid-cols-3">
-                <div className="rounded-2xl border border-slate-200 bg-white/70 p-4 shadow-sm backdrop-blur">
-                  <p className="text-xs font-semibold text-slate-700">{tt("home_statExperienceTitle")}</p>
-                  <p className="mt-1 text-sm text-slate-600">{tt("home_statExperienceDesc")}</p>
+                <div className="rounded-2xl border border-slate-200 bg-white/70 p-4 shadow-sm backdrop-blur dark:border-slate-800 dark:bg-slate-900/50">
+                  <p className="text-xs font-semibold text-slate-700 dark:text-slate-200">{tt("home_statExperienceTitle")}</p>
+                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{tt("home_statExperienceDesc")}</p>
                 </div>
-                <div className="rounded-2xl border border-slate-200 bg-white/70 p-4 shadow-sm backdrop-blur">
-                  <p className="text-xs font-semibold text-slate-700">{tt("home_statRefsTitle")}</p>
-                  <p className="mt-1 text-sm text-slate-600">{tt("home_statRefsDesc")}</p>
+                <div className="rounded-2xl border border-slate-200 bg-white/70 p-4 shadow-sm backdrop-blur dark:border-slate-800 dark:bg-slate-900/50">
+                  <p className="text-xs font-semibold text-slate-700 dark:text-slate-200">{tt("home_statRefsTitle")}</p>
+                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{tt("home_statRefsDesc")}</p>
                 </div>
-                <div className="rounded-2xl border border-slate-200 bg-white/70 p-4 shadow-sm backdrop-blur">
-                  <p className="text-xs font-semibold text-slate-700">{tt("home_statDeliveryTitle")}</p>
-                  <p className="mt-1 text-sm text-slate-600">{tt("home_statDeliveryDesc")}</p>
+                <div className="rounded-2xl border border-slate-200 bg-white/70 p-4 shadow-sm backdrop-blur dark:border-slate-800 dark:bg-slate-900/50">
+                  <p className="text-xs font-semibold text-slate-700 dark:text-slate-200">{tt("home_statDeliveryTitle")}</p>
+                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{tt("home_statDeliveryDesc")}</p>
                 </div>
               </div>
 
@@ -257,13 +257,13 @@ export default async function HomePage() {
                 </Link>
                 <Link
                   href="/services"
-                  className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-medium text-slate-800 hover:border-slate-400"
+                  className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-medium text-slate-800 hover:border-slate-400 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:hover:border-slate-600"
                 >
                   {tt("home_ctaServices")}
                 </Link>
                 <a
                   href="#featured"
-                  className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-medium text-slate-800 hover:border-slate-400"
+                  className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-medium text-slate-800 hover:border-slate-400 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:hover:border-slate-600"
                 >
                   {tt("home_ctaFeatured")}
                 </a>
@@ -296,17 +296,17 @@ export default async function HomePage() {
               </div>
 
               <div className="grid gap-4 sm:grid-cols-3">
-                <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
-                  <p className="text-sm font-semibold text-slate-900">{tt("home_valueDeliveryTitle")}</p>
-                  <p className="mt-1 text-sm text-slate-600">{tt("home_valueDeliveryDesc")}</p>
+                <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
+                  <p className="text-sm font-semibold text-slate-900 dark:text-slate-50">{tt("home_valueDeliveryTitle")}</p>
+                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{tt("home_valueDeliveryDesc")}</p>
                 </div>
-                <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
-                  <p className="text-sm font-semibold text-slate-900">{tt("home_valueInstallTitle")}</p>
-                  <p className="mt-1 text-sm text-slate-600">{tt("home_valueInstallDesc")}</p>
+                <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
+                  <p className="text-sm font-semibold text-slate-900 dark:text-slate-50">{tt("home_valueInstallTitle")}</p>
+                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{tt("home_valueInstallDesc")}</p>
                 </div>
-                <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
-                  <p className="text-sm font-semibold text-slate-900">{tt("home_valueSupportTitle")}</p>
-                  <p className="mt-1 text-sm text-slate-600">{tt("home_valueSupportDesc")}</p>
+                <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
+                  <p className="text-sm font-semibold text-slate-900 dark:text-slate-50">{tt("home_valueSupportTitle")}</p>
+                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{tt("home_valueSupportDesc")}</p>
                 </div>
               </div>
             </div>
@@ -325,23 +325,23 @@ export default async function HomePage() {
             <Link
               key={c.name}
               href={`/products?category=${encodeURIComponent(c.name)}`}
-              className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md"
+              className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700"
             >
               <div className="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-brand-500/10 blur-2xl transition group-hover:bg-brand-500/20" />
               <div className="relative flex items-center gap-3">
-                <span className="grid h-10 w-10 place-items-center rounded-2xl bg-slate-50 text-slate-800 ring-1 ring-slate-200 transition group-hover:bg-white group-hover:ring-slate-300">
+                <span className="grid h-10 w-10 place-items-center rounded-2xl bg-slate-50 text-slate-800 ring-1 ring-slate-200 transition group-hover:bg-white group-hover:ring-slate-300 dark:bg-slate-950 dark:text-slate-100 dark:ring-slate-800 dark:group-hover:bg-slate-950 dark:group-hover:ring-slate-700">
                   <Icon name={c.icon} className="h-5 w-5" />
                 </span>
-                <p className="text-sm font-semibold text-slate-900">{c.name}</p>
+                <p className="text-sm font-semibold text-slate-900 dark:text-slate-50">{c.name}</p>
               </div>
-              <p className="mt-2 text-sm text-slate-600">{c.description}</p>
+              <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{c.description}</p>
               <p className="mt-4 text-sm font-medium text-brand-500">{tt("home_explore")}</p>
             </Link>
           ))}
         </div>
       </section>
 
-      <section id="value" className="border-y border-slate-200 bg-white">
+      <section id="value" className="border-y border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
         <div className="mx-auto max-w-6xl px-6 py-14">
           <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
             <SectionHeading
@@ -358,10 +358,10 @@ export default async function HomePage() {
               ].map((it) => (
                 <div
                   key={it.t}
-                  className="rounded-2xl border border-slate-200 bg-slate-50 p-5 shadow-sm transition hover:-translate-y-0.5 hover:bg-white"
+                  className="rounded-2xl border border-slate-200 bg-slate-50 p-5 shadow-sm transition hover:-translate-y-0.5 hover:bg-white dark:border-slate-800 dark:bg-slate-900/40 dark:hover:bg-slate-900"
                 >
-                  <p className="text-sm font-semibold text-slate-900">{it.t}</p>
-                  <p className="mt-2 text-sm text-slate-600">{it.d}</p>
+                  <p className="text-sm font-semibold text-slate-900 dark:text-slate-50">{it.t}</p>
+                  <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{it.d}</p>
                 </div>
               ))}
             </div>
@@ -369,7 +369,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section id="about" className="border-y border-slate-200 bg-white">
+      <section id="about" className="border-y border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
         <div className="mx-auto max-w-6xl px-6 py-14">
           <div className="grid gap-10 lg:grid-cols-2 lg:items-start">
             <SectionHeading
@@ -377,9 +377,9 @@ export default async function HomePage() {
               title={tt("home_aboutTitle")}
               description={tt("home_aboutDesc")}
             />
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
-              <p className="text-sm font-semibold text-slate-900">{tt("home_approachTitle")}</p>
-              <ul className="mt-3 space-y-2 text-sm text-slate-600">
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-900/40">
+              <p className="text-sm font-semibold text-slate-900 dark:text-slate-50">{tt("home_approachTitle")}</p>
+              <ul className="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300">
                 <li className="flex gap-3">
                   <span className="mt-2 h-1.5 w-1.5 rounded-full bg-brand-500" />
                   {tt("home_approach1")}
@@ -394,16 +394,16 @@ export default async function HomePage() {
                 </li>
               </ul>
               <div className="mt-6 flex flex-wrap gap-2">
-                <span className="rounded-full bg-white px-3 py-1 text-xs font-medium text-slate-700 ring-1 ring-slate-200">
+                <span className="rounded-full bg-white px-3 py-1 text-xs font-medium text-slate-700 ring-1 ring-slate-200 dark:bg-slate-950 dark:text-slate-200 dark:ring-slate-800">
                   Installation
                 </span>
-                <span className="rounded-full bg-white px-3 py-1 text-xs font-medium text-slate-700 ring-1 ring-slate-200">
+                <span className="rounded-full bg-white px-3 py-1 text-xs font-medium text-slate-700 ring-1 ring-slate-200 dark:bg-slate-950 dark:text-slate-200 dark:ring-slate-800">
                   Repair
                 </span>
-                <span className="rounded-full bg-white px-3 py-1 text-xs font-medium text-slate-700 ring-1 ring-slate-200">
+                <span className="rounded-full bg-white px-3 py-1 text-xs font-medium text-slate-700 ring-1 ring-slate-200 dark:bg-slate-950 dark:text-slate-200 dark:ring-slate-800">
                   Network
                 </span>
-                <span className="rounded-full bg-white px-3 py-1 text-xs font-medium text-slate-700 ring-1 ring-slate-200">
+                <span className="rounded-full bg-white px-3 py-1 text-xs font-medium text-slate-700 ring-1 ring-slate-200 dark:bg-slate-950 dark:text-slate-200 dark:ring-slate-800">
                   Security
                 </span>
               </div>
@@ -427,16 +427,16 @@ export default async function HomePage() {
           {servicesCopy.map((s) => (
             <div
               key={s.title}
-              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md"
+              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700"
             >
-              <p className="text-sm font-semibold text-slate-900">{s.title}</p>
-              <p className="mt-2 text-sm text-slate-600">{s.desc}</p>
+              <p className="text-sm font-semibold text-slate-900 dark:text-slate-50">{s.title}</p>
+              <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{s.desc}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section id="featured" className="border-y border-slate-200 bg-white">
+      <section id="featured" className="border-y border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
         <div className="mx-auto max-w-6xl px-6 py-14">
           <div className="flex items-end justify-between gap-4">
             <SectionHeading
@@ -450,14 +450,14 @@ export default async function HomePage() {
           </div>
 
           {error ? (
-            <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+            <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/35 dark:text-amber-100">
               {tt("home_featuredLoadError")} {error}
             </div>
           ) : null}
 
           <div className="mt-8">
             {featured.length === 0 ? (
-              <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-600 shadow-sm">
+              <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-600 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
                 {tt("home_featuredEmpty")}
               </div>
             ) : (
@@ -478,7 +478,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section id="faq" className="border-y border-slate-200 bg-white">
+      <section id="faq" className="border-y border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
         <div className="mx-auto max-w-6xl px-6 py-14">
           <SectionHeading
             eyebrow={tt("home_faqEyebrow")}
@@ -504,7 +504,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section id="contact" className="border-t border-slate-200 bg-white">
+      <section id="contact" className="border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
         <div className="mx-auto max-w-6xl px-6 py-14">
           <SectionHeading
             eyebrow={tt("home_contactEyebrow")}
@@ -515,27 +515,27 @@ export default async function HomePage() {
           <div className="mt-8 grid gap-6 lg:grid-cols-5">
             <div className="grid gap-4 lg:col-span-2">
               <a
-                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-slate-300"
+                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700"
                 href={`mailto:${SITE.email}`}
               >
-                <p className="text-sm font-semibold text-slate-900">{tt("home_email")}</p>
-                <p className="mt-1 text-sm text-slate-600">{SITE.email}</p>
+                <p className="text-sm font-semibold text-slate-900 dark:text-slate-50">{tt("home_email")}</p>
+                <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{SITE.email}</p>
               </a>
               <a
-                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-slate-300"
+                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700"
                 href={`tel:${SITE.phoneTel}`}
               >
-                <p className="text-sm font-semibold text-slate-900">{tt("home_phone")}</p>
-                <p className="mt-1 text-sm text-slate-600">{SITE.phoneDisplay}</p>
+                <p className="text-sm font-semibold text-slate-900 dark:text-slate-50">{tt("home_phone")}</p>
+                <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{SITE.phoneDisplay}</p>
               </a>
-              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-600">
+              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-600 dark:border-slate-800 dark:bg-slate-900/40 dark:text-slate-300">
                 {tt("home_contactHint")}
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-3">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-3 dark:border-slate-800 dark:bg-slate-900">
               <ContactForm />
-              <p className="mt-4 text-xs text-slate-500">
+              <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">
                 Contact messages are saved to the Google Sheet tab{" "}
                 <span className="font-medium">Contacts</span>.
               </p>

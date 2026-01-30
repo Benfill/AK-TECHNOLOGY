@@ -74,7 +74,8 @@ export default function HeroFX() {
       />
 
       <div className="absolute inset-0 opacity-60 [mask-image:radial-gradient(55%_65%_at_50%_30%,#000_60%,transparent_100%)]">
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(15,23,42,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,23,42,0.06)_1px,transparent_1px)] bg-[size:48px_48px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(15,23,42,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,23,42,0.06)_1px,transparent_1px)] bg-[size:48px_48px] dark:hidden" />
+        <div className="absolute inset-0 hidden bg-[linear-gradient(to_right,rgba(226,232,240,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(226,232,240,0.08)_1px,transparent_1px)] bg-[size:48px_48px] dark:block" />
       </div>
     </div>
   );

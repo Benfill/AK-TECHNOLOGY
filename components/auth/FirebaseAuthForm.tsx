@@ -84,15 +84,15 @@ export default function FirebaseAuthForm({
         type="button"
         onClick={doGoogle}
         disabled={status === "loading"}
-        className="inline-flex h-11 w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 hover:border-slate-400 disabled:cursor-not-allowed disabled:opacity-70"
+        className="inline-flex h-11 w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 hover:border-slate-400 disabled:cursor-not-allowed disabled:opacity-70 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:hover:border-slate-600"
       >
         Continue with Google
       </button>
 
       <div className="flex items-center gap-3">
-        <div className="h-px flex-1 bg-slate-200" />
-        <span className="text-xs font-medium text-slate-500">or</span>
-        <div className="h-px flex-1 bg-slate-200" />
+        <div className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
+        <span className="text-xs font-medium text-slate-500 dark:text-slate-400">or</span>
+        <div className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
       </div>
 
       <form
@@ -103,7 +103,7 @@ export default function FirebaseAuthForm({
         }}
       >
         <div className="grid gap-1">
-          <label className="text-xs font-medium text-slate-700" htmlFor="email">
+          <label className="text-xs font-medium text-slate-700 dark:text-slate-200" htmlFor="email">
             Email
           </label>
           <input
@@ -112,11 +112,11 @@ export default function FirebaseAuthForm({
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
+            className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none placeholder:text-slate-500 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500"
           />
         </div>
         <div className="grid gap-1">
-          <label className="text-xs font-medium text-slate-700" htmlFor="password">
+          <label className="text-xs font-medium text-slate-700 dark:text-slate-200" htmlFor="password">
             Password
           </label>
           <input
@@ -126,9 +126,9 @@ export default function FirebaseAuthForm({
             minLength={8}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
+            className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none placeholder:text-slate-500 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500"
           />
-          <p className="text-xs text-slate-500">Minimum 8 characters.</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">Minimum 8 characters.</p>
         </div>
 
         <button
@@ -140,10 +140,10 @@ export default function FirebaseAuthForm({
         </button>
       </form>
 
-      {error ? <p className="text-sm font-medium text-red-700">{error}</p> : null}
+      {error ? <p className="text-sm font-medium text-red-700 dark:text-rose-300">{error}</p> : null}
 
       {audience === "admin" ? (
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-slate-500 dark:text-slate-400">
           Admin access requires custom claim <span className="font-medium">admin</span> or email in{" "}
           <span className="font-medium">ADMIN_EMAIL_ALLOWLIST</span>.
         </p>

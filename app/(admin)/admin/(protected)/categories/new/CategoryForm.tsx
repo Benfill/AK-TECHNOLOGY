@@ -3,6 +3,7 @@
 import { useFormState } from "react-dom";
 import type { CreateCategoryState } from "../actions";
 import { createCategoryAction } from "../actions";
+import SubmitButton from "@/components/ui/SubmitButton";
 
 const initial: CreateCategoryState = undefined;
 
@@ -13,32 +14,32 @@ export default function CategoryForm() {
     <form action={action} className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="grid gap-1">
-          <label className="text-xs font-medium text-slate-700" htmlFor="name">
+          <label className="text-xs font-medium text-slate-700 dark:text-slate-200" htmlFor="name">
             Name
           </label>
           <input
             id="name"
             name="name"
             required
-            className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
+            className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none placeholder:text-slate-500 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500"
             placeholder="e.g. Security Systems"
           />
         </div>
         <div className="grid gap-1">
-          <label className="text-xs font-medium text-slate-700" htmlFor="slug">
+          <label className="text-xs font-medium text-slate-700 dark:text-slate-200" htmlFor="slug">
             Slug (optional)
           </label>
           <input
             id="slug"
             name="slug"
-            className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
+            className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none placeholder:text-slate-500 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500"
             placeholder="security-systems"
           />
         </div>
       </div>
 
       <div className="grid gap-1">
-        <label className="text-xs font-medium text-slate-700" htmlFor="kind">
+        <label className="text-xs font-medium text-slate-700 dark:text-slate-200" htmlFor="kind">
           Applies to
         </label>
         <select
@@ -46,7 +47,7 @@ export default function CategoryForm() {
           name="kind"
           required
           defaultValue="product"
-          className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
+          className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
         >
           <option value="product">Products</option>
           <option value="service">Services</option>
@@ -55,22 +56,19 @@ export default function CategoryForm() {
       </div>
 
       <div className="grid gap-1">
-        <label className="text-xs font-medium text-slate-700" htmlFor="description">
+        <label className="text-xs font-medium text-slate-700 dark:text-slate-200" htmlFor="description">
           Description (optional)
         </label>
         <input
           id="description"
           name="description"
-          className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
+          className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
         />
       </div>
 
-      <button className="inline-flex h-11 items-center justify-center rounded-xl bg-brand-500 px-5 text-sm font-medium text-white hover:bg-brand-700">
-        Create category
-      </button>
+      <SubmitButton pendingText="Creating…">Create category</SubmitButton>
 
-      {state?.error ? <p className="text-sm font-medium text-red-700">{state.error}</p> : null}
+      {state?.error ? <p className="text-sm font-medium text-red-700 dark:text-rose-300">{state.error}</p> : null}
     </form>
   );
 }
-

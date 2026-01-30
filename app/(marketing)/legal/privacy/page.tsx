@@ -10,17 +10,17 @@ export default function PrivacyPolicyPage() {
   return (
     <main className="space-y-6">
       <div>
-        <h1 className="text-3xl font-semibold text-slate-900">
+        <h1 className="text-3xl font-semibold text-slate-900 dark:text-slate-50">
           {lang === "fr" ? "Politique de confidentialité" : "Privacy Policy"}
         </h1>
-        <p className="mt-2 text-sm text-slate-600">
+        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
           {lang === "fr"
             ? "Comment nous collectons, utilisons et protégeons vos données."
             : "How we collect, use, and protect your data."}
         </p>
       </div>
 
-      <div className="prose prose-slate max-w-none rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div className="prose prose-slate max-w-none rounded-3xl border border-slate-200 bg-white p-6 text-slate-700 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200">
         {lang === "fr" ? (
           <>
             <h2>Introduction</h2>
@@ -134,4 +134,3 @@ export default function PrivacyPolicyPage() {
     </main>
   );
 }
-

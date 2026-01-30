@@ -20,18 +20,18 @@ export default async function ServicesPage() {
   return (
     <main className="mx-auto max-w-6xl px-6 py-12">
       <div>
-        <h1 className="text-3xl font-semibold text-slate-900">{tt("services_title")}</h1>
-        <p className="mt-2 text-sm text-slate-600">{tt("services_subtitle")}</p>
+        <h1 className="text-3xl font-semibold text-slate-900 dark:text-slate-50">{tt("services_title")}</h1>
+        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{tt("services_subtitle")}</p>
       </div>
 
       {error ? (
-        <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+        <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/35 dark:text-amber-100">
           {tt("services_error")} {error}
         </div>
       ) : null}
 
       {services.length === 0 ? (
-        <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-600 shadow-sm">
+        <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-600 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
           {tt("services_empty")}
         </div>
       ) : (

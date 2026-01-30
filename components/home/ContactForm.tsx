@@ -54,18 +54,18 @@ export default function ContactForm() {
     <form onSubmit={onSubmit} className="space-y-3">
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="grid gap-1">
-          <label className="text-xs font-medium text-slate-700" htmlFor="contact-name">
+          <label className="text-xs font-medium text-slate-700 dark:text-slate-200" htmlFor="contact-name">
             {tt("form_name")}
           </label>
           <input
             id="contact-name"
             name="name"
             required
-            className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
+            className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none placeholder:text-slate-500 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500"
           />
         </div>
         <div className="grid gap-1">
-          <label className="text-xs font-medium text-slate-700" htmlFor="contact-email">
+          <label className="text-xs font-medium text-slate-700 dark:text-slate-200" htmlFor="contact-email">
             {tt("form_email")}
           </label>
           <input
@@ -73,22 +73,22 @@ export default function ContactForm() {
             name="email"
             type="email"
             required
-            className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
+            className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none placeholder:text-slate-500 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500"
           />
         </div>
       </div>
       <div className="grid gap-1">
-        <label className="text-xs font-medium text-slate-700" htmlFor="contact-phone">
+        <label className="text-xs font-medium text-slate-700 dark:text-slate-200" htmlFor="contact-phone">
           {tt("form_phoneOptional")}
         </label>
         <input
           id="contact-phone"
           name="phone"
-          className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
+          className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none placeholder:text-slate-500 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500"
         />
       </div>
       <div className="grid gap-1">
-        <label className="text-xs font-medium text-slate-700" htmlFor="contact-message">
+        <label className="text-xs font-medium text-slate-700 dark:text-slate-200" htmlFor="contact-message">
           {tt("form_message")}
         </label>
         <textarea
@@ -96,7 +96,7 @@ export default function ContactForm() {
           name="message"
           rows={5}
           required
-          className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
+          className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none placeholder:text-slate-500 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500"
           placeholder="Tell us what you need (models, quantities, delivery city…)."
         />
       </div>

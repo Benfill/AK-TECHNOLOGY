@@ -10,13 +10,14 @@ import { t, type I18nKey } from "@/lib/i18n/shared";
 import { SITE } from "@/lib/site";
 import { firebaseClientEnabled, getFirebaseAuth } from "@/lib/firebaseClient";
 import { onAuthStateChanged } from "firebase/auth";
+import ThemeToggle from "@/components/ThemeToggle";
 
 type Category = { id: string; name: string; kind: "product" | "service" | "both" };
 
 const NAV = [
   { href: "/products", key: "nav_products" },
   { href: "/services", key: "nav_services" },
-  { href: "/#about", key: "nav_about" },
+  { href: "/about", key: "nav_about" },
   { href: "/#faq", key: "nav_faq" },
   { href: "/#contact", key: "nav_contact" }
 ] as const satisfies ReadonlyArray<{ href: string; key: I18nKey }>;
@@ -109,20 +110,20 @@ export default function SiteHeader() {
   const tt = (key: I18nKey) => t(lang, key);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur">
-      <div className="border-b border-slate-100">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-6 py-2 text-xs text-slate-600">
+    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-950/80">
+      <div className="border-b border-slate-100 dark:border-slate-800/70">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-6 py-2 text-xs text-slate-600 dark:text-slate-300">
           <div className="flex flex-wrap items-center gap-4">
-            <a className="hover:text-slate-900" href={`mailto:${SITE.email}`}>
+            <a className="hover:text-slate-900 dark:hover:text-white" href={`mailto:${SITE.email}`}>
               {SITE.email}
             </a>
-            <a className="hover:text-slate-900" href={`tel:${SITE.phoneTel}`}>
+            <a className="hover:text-slate-900 dark:hover:text-white" href={`tel:${SITE.phoneTel}`}>
               {SITE.phoneDisplay}
             </a>
           </div>
           <div className="flex items-center gap-3">
             <a
-              className="hover:text-slate-900"
+              className="hover:text-slate-900 dark:hover:text-white"
               href={SITE.social.facebook}
               target="_blank"
               rel="noreferrer"
@@ -130,7 +131,7 @@ export default function SiteHeader() {
               Facebook
             </a>
             <a
-              className="hover:text-slate-900"
+              className="hover:text-slate-900 dark:hover:text-white"
               href={SITE.social.instagram}
               target="_blank"
               rel="noreferrer"
@@ -138,7 +139,7 @@ export default function SiteHeader() {
               Instagram
             </a>
             <a
-              className="hover:text-slate-900"
+              className="hover:text-slate-900 dark:hover:text-white"
               href={SITE.social.linkedin}
               target="_blank"
               rel="noreferrer"
@@ -151,13 +152,20 @@ export default function SiteHeader() {
 
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-4">
         <Link href="/" className="flex items-center gap-3">
-          <Image src="/logo.png" alt="AK-TECHNOLOGY" width={140} height={48} priority />
+          <Image
+            src="/logo.png"
+            alt="AK-TECHNOLOGY"
+            width={140}
+            height={48}
+            priority
+            className="dark:invert dark:brightness-0 dark:contrast-200"
+          />
         </Link>
         <nav className="hidden items-center gap-6 text-sm font-semibold md:flex">
           {NAV.map((it) => (
             <Link
               key={it.href}
-              className="text-slate-700 hover:text-brand-700"
+              className="text-slate-700 hover:text-brand-700 dark:text-slate-200 dark:hover:text-brand-100"
               href={it.href}
             >
               {tt(it.key)}
@@ -170,7 +178,7 @@ export default function SiteHeader() {
               onClick={() => setCatsOpen((v) => !v)}
               aria-haspopup="menu"
               aria-expanded={catsOpen}
-              className="inline-flex items-center gap-2 text-slate-700 hover:text-brand-700"
+              className="inline-flex items-center gap-2 text-slate-700 hover:text-brand-700 dark:text-slate-200 dark:hover:text-brand-100"
             >
               {tt("nav_categories")}
               <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" aria-hidden="true">
@@ -185,11 +193,11 @@ export default function SiteHeader() {
             </button>
 
             {catsOpen ? (
-              <div className="absolute left-0 top-11 z-50 w-[380px] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl">
+              <div className="absolute left-0 top-11 z-50 w-[380px] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl dark:border-slate-800 dark:bg-slate-950">
                 <div className="grid gap-1 p-3">
-                  <p className="px-2 py-1 text-xs font-semibold text-slate-500">{tt("nav_productsGroup")}</p>
+                  <p className="px-2 py-1 text-xs font-semibold text-slate-500 dark:text-slate-400">{tt("nav_productsGroup")}</p>
                   <Link
-                    className="rounded-xl px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50"
+                    className="rounded-xl px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 dark:text-slate-100 dark:hover:bg-slate-900"
                     href="/products"
                     onClick={() => setCatsOpen(false)}
                   >
@@ -199,7 +207,7 @@ export default function SiteHeader() {
                     productCats.map((c) => (
                       <Link
                         key={c.id}
-                        className="rounded-xl px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50"
+                        className="rounded-xl px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 dark:text-slate-100 dark:hover:bg-slate-900"
                         href={`/products?category=${encodeURIComponent(c.name)}`}
                         onClick={() => setCatsOpen(false)}
                       >
@@ -207,14 +215,14 @@ export default function SiteHeader() {
                       </Link>
                     ))
                   ) : (
-                    <p className="px-3 py-2 text-sm text-slate-500">{tt("nav_noProductCats")}</p>
+                    <p className="px-3 py-2 text-sm text-slate-500 dark:text-slate-400">{tt("nav_noProductCats")}</p>
                   )}
                 </div>
-                <div className="border-t border-slate-200" />
+                <div className="border-t border-slate-200 dark:border-slate-800" />
                 <div className="grid gap-1 p-3">
-                  <p className="px-2 py-1 text-xs font-semibold text-slate-500">{tt("nav_servicesGroup")}</p>
+                  <p className="px-2 py-1 text-xs font-semibold text-slate-500 dark:text-slate-400">{tt("nav_servicesGroup")}</p>
                   <Link
-                    className="rounded-xl px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50"
+                    className="rounded-xl px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 dark:text-slate-100 dark:hover:bg-slate-900"
                     href="/services"
                     onClick={() => setCatsOpen(false)}
                   >
@@ -224,7 +232,7 @@ export default function SiteHeader() {
                     serviceCats.map((c) => (
                       <Link
                         key={c.id}
-                        className="rounded-xl px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50"
+                        className="rounded-xl px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 dark:text-slate-100 dark:hover:bg-slate-900"
                         href={`/services?category=${encodeURIComponent(c.name)}`}
                         onClick={() => setCatsOpen(false)}
                       >
@@ -232,36 +240,43 @@ export default function SiteHeader() {
                       </Link>
                     ))
                   ) : (
-                    <p className="px-3 py-2 text-sm text-slate-500">{tt("nav_noServiceCats")}</p>
+                    <p className="px-3 py-2 text-sm text-slate-500 dark:text-slate-400">{tt("nav_noServiceCats")}</p>
                   )}
                 </div>
               </div>
             ) : null}
           </div>
 
-          <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white p-1">
-            <button
-              type="button"
-              onClick={() => setLang("fr")}
-              className={[
-                "inline-flex h-8 items-center justify-center rounded-lg px-3 text-xs font-semibold",
-                lang === "fr" ? "bg-brand-500 text-white" : "text-slate-700 hover:bg-slate-50"
-              ].join(" ")}
-              aria-label="Français"
-            >
-              FR
-            </button>
-            <button
-              type="button"
-              onClick={() => setLang("en")}
-              className={[
-                "inline-flex h-8 items-center justify-center rounded-lg px-3 text-xs font-semibold",
-                lang === "en" ? "bg-brand-500 text-white" : "text-slate-700 hover:bg-slate-50"
-              ].join(" ")}
-              aria-label="English"
-            >
-              EN
-            </button>
+          <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1 rounded-full border border-slate-200 bg-white/80 p-1 shadow-sm backdrop-blur dark:border-slate-800 dark:bg-slate-950/60">
+              <button
+                type="button"
+                onClick={() => setLang("fr")}
+                className={[
+                  "inline-flex h-8 items-center justify-center rounded-full px-3 text-xs font-semibold transition",
+                  lang === "fr"
+                    ? "bg-brand-500 text-white"
+                    : "text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-900/60"
+                ].join(" ")}
+                aria-label="Français"
+              >
+                FR
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang("en")}
+                className={[
+                  "inline-flex h-8 items-center justify-center rounded-full px-3 text-xs font-semibold transition",
+                  lang === "en"
+                    ? "bg-brand-500 text-white"
+                    : "text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-900/60"
+                ].join(" ")}
+                aria-label="English"
+              >
+                EN
+              </button>
+            </div>
+            <ThemeToggle />
           </div>
 
           {admin ? (
@@ -272,7 +287,7 @@ export default function SiteHeader() {
               {tt("nav_dashboard")}
             </Link>
           ) : (
-            <Link className="text-slate-700 hover:text-brand-700" href="/account">
+            <Link className="text-slate-700 hover:text-brand-700 dark:text-slate-200 dark:hover:text-brand-100" href="/account">
               {tt("nav_login")}
             </Link>
           )}

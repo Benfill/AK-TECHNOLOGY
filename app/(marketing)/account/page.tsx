@@ -56,8 +56,8 @@ export default function AccountPage() {
   if (loading) {
     return (
       <main className="mx-auto max-w-4xl px-6 py-14">
-        <div className="h-7 w-40 rounded-xl bg-slate-200" />
-        <div className="mt-4 h-4 w-64 rounded-xl bg-slate-200" />
+        <div className="h-7 w-40 rounded-xl bg-slate-200 dark:bg-slate-800" />
+        <div className="mt-4 h-4 w-64 rounded-xl bg-slate-200 dark:bg-slate-800" />
       </main>
     );
   }
@@ -85,9 +85,9 @@ export default function AccountPage() {
 
   return (
     <main className="mx-auto max-w-4xl px-6 py-14">
-      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h1 className="text-2xl font-semibold text-slate-900">{lang === "fr" ? "Compte" : "Account"}</h1>
-        <p className="mt-2 text-sm text-slate-600">
+      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <h1 className="text-2xl font-semibold text-slate-900 dark:text-slate-50">{lang === "fr" ? "Compte" : "Account"}</h1>
+        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
           {lang === "fr" ? "Connecté en tant que" : "Signed in as"}{" "}
           <span className="font-semibold">{email}</span>.
         </p>
@@ -95,20 +95,20 @@ export default function AccountPage() {
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
           <Link
             href="/products"
-            className="rounded-2xl border border-slate-200 bg-slate-50 p-5 text-sm font-semibold text-slate-900 hover:border-slate-300"
+            className="rounded-2xl border border-slate-200 bg-slate-50 p-5 text-sm font-semibold text-slate-900 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900/40 dark:text-slate-50 dark:hover:border-slate-700"
           >
             {lang === "fr" ? "Voir les produits →" : "Browse products →"}
           </Link>
           <Link
             href="/services"
-            className="rounded-2xl border border-slate-200 bg-slate-50 p-5 text-sm font-semibold text-slate-900 hover:border-slate-300"
+            className="rounded-2xl border border-slate-200 bg-slate-50 p-5 text-sm font-semibold text-slate-900 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900/40 dark:text-slate-50 dark:hover:border-slate-700"
           >
             {lang === "fr" ? "Voir les services →" : "Browse services →"}
           </Link>
           {isAdmin ? (
             <Link
               href="/admin/dashboard"
-              className="rounded-2xl border border-brand-200 bg-brand-50 p-5 text-sm font-semibold text-brand-800 hover:border-brand-300"
+              className="rounded-2xl border border-brand-200 bg-brand-50 p-5 text-sm font-semibold text-brand-800 hover:border-brand-300 dark:border-brand-500/30 dark:bg-brand-500/10 dark:text-brand-100"
             >
               Dashboard →
             </Link>
@@ -118,7 +118,7 @@ export default function AccountPage() {
         <button
           type="button"
           onClick={logout}
-          className="mt-6 inline-flex h-10 items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 hover:border-slate-400"
+          className="mt-6 inline-flex h-10 items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 hover:border-slate-400 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:hover:border-slate-600"
         >
           {lang === "fr" ? "Se déconnecter" : "Sign out"}
         </button>

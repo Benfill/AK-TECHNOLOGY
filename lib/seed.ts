@@ -41,7 +41,7 @@ export async function seedDemoData(): Promise<SeedResult> {
     "createdAt",
     "updatedAt"
   ]);
-  await ensureHeaderIfEmpty("Products!A1:I1", [
+  await ensureHeaderIfEmpty("Products!A1:K1", [
     "id",
     "slug",
     "name",
@@ -49,6 +49,8 @@ export async function seedDemoData(): Promise<SeedResult> {
     "description",
     "imageUrl",
     "category",
+    "quantity",
+    "price",
     "createdAt",
     "updatedAt"
   ]);
@@ -302,6 +304,8 @@ export async function seedDemoData(): Promise<SeedResult> {
       name: p.name,
       slug,
       category: p.category,
+      quantity: 10,
+      price: null,
       shortDescription: p.shortDescription,
       description: p.description,
       imageUrl: p.imageUrl
@@ -315,4 +319,3 @@ export async function seedDemoData(): Promise<SeedResult> {
     skipped: { categories: skippedCategories, products: skippedProducts, services: skippedServices }
   };
 }
-

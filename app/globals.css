@@ -8,6 +8,11 @@
   --page-bg: 246 249 254; /* #f6f9fe */
 }
 
+.dark {
+  --page-bg: 2 6 23; /* slate-950 */
+  color-scheme: dark;
+}
+
 html,
 body {
   height: 100%;
@@ -18,8 +23,7 @@ html {
 }
 
 body {
-  color: #0b1220;
-  background: rgb(var(--page-bg));
+  background: transparent;
 }
 
 .no-scrollbar::-webkit-scrollbar {

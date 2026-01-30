@@ -54,27 +54,27 @@ export default function ToastProvider({ children }: { children: React.ReactNode 
             <div
               key={t.id}
               className={[
-                "pointer-events-auto rounded-2xl border bg-white p-4 shadow-lg",
+                "pointer-events-auto rounded-2xl border bg-white p-4 shadow-lg dark:bg-slate-900",
                 t.variant === "success"
-                  ? "border-emerald-200"
+                  ? "border-emerald-200 dark:border-emerald-900/50"
                   : t.variant === "error"
-                    ? "border-rose-200"
-                    : "border-slate-200"
+                    ? "border-rose-200 dark:border-rose-900/50"
+                    : "border-slate-200 dark:border-slate-800"
               ].join(" ")}
             >
               <p
                 className={[
                   "text-sm font-semibold",
                   t.variant === "success"
-                    ? "text-emerald-800"
+                    ? "text-emerald-800 dark:text-emerald-200"
                     : t.variant === "error"
-                      ? "text-rose-800"
-                      : "text-slate-900"
+                      ? "text-rose-800 dark:text-rose-200"
+                      : "text-slate-900 dark:text-slate-50"
                 ].join(" ")}
               >
                 {t.title}
               </p>
-              {t.message ? <p className="mt-1 text-sm text-slate-600">{t.message}</p> : null}
+              {t.message ? <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{t.message}</p> : null}
             </div>
           ))}
         </div>
@@ -82,4 +82,3 @@ export default function ToastProvider({ children }: { children: React.ReactNode 
     </ToastCtx.Provider>
   );
 }
-
