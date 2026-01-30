@@ -36,7 +36,7 @@ export default function LoginForm({ mode }: { mode: "password" | "firebase" }) {
         throw new Error(data?.error ?? "Failed to create session.");
       }
 
-      window.location.href = "/admin/products";
+      window.location.href = "/admin/dashboard";
     } catch (err) {
       setFirebaseState("error");
       setFirebaseError(err instanceof Error ? err.message : "Login failed.");

@@ -1,11 +1,14 @@
-import { getAuthMode } from "@/lib/auth";
+import { getAuthMode, isAdmin } from "@/lib/auth";
 import AuthCard from "@/components/auth/AuthCard";
 import FirebaseAuthForm from "@/components/auth/FirebaseAuthForm";
 import Image from "next/image";
 import Link from "next/link";
 import LoginForm from "./LoginForm";
+import { redirect } from "next/navigation";
 
-export default function AdminLoginPage() {
+export default async function AdminLoginPage() {
+  if (await isAdmin()) redirect("/admin/dashboard");
+
   const mode = getAuthMode();
   if (mode === "firebase") {
     return (

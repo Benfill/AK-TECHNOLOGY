@@ -7,6 +7,9 @@ import NewsletterForm from "@/components/home/NewsletterForm";
 import HeroFX from "@/components/home/HeroFX";
 import BrandMarquee from "@/components/home/BrandMarquee";
 import FeaturedCarousel from "@/components/home/FeaturedCarousel";
+import { getServerLang } from "@/lib/i18n/server";
+import { t } from "@/lib/i18n/shared";
+import { SITE } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
@@ -163,19 +166,54 @@ const FAQ = [
 const BRANDS = [
   { name: "Lenovo", logoSrc: "/brands/lenovo.svg" },
   { name: "Dell", logoSrc: "/brands/dell.svg" },
-  { name: "HP", logoSrc: "/brands/hp.svg" },
-  { name: "Epson", logoSrc: "/brands/epson.svg" },
+  { name: "HP", logoSrc: "/brands/hp.png" },
+  { name: "Epson", logoSrc: "/brands/epson.png" },
   { name: "Canon", logoSrc: "/brands/canon.svg" },
   { name: "Fortinet", logoSrc: "/brands/fortinet.svg" },
-  { name: "Dahua", logoSrc: "/brands/dahua.svg" },
-  { name: "Cisco", logoSrc: "/brands/cisco.svg" },
+  { name: "APPLE", logoSrc: "/brands/apple.svg" },
+  { name: "Logitech", logoSrc: "/brands/logitech.png" },
   { name: "Ubiquiti", logoSrc: "/brands/ubiquiti.svg" },
   { name: "Microsoft", logoSrc: "/brands/microsoft.svg" }
 ] as const;
 
 export default async function HomePage() {
+  const lang = getServerLang();
+  const tt = (key: Parameters<typeof t>[1]) => t(lang, key);
   const { products: allProducts, error } = await getAllProductsSafe();
   const featured = allProducts.slice(0, 6);
+  const servicesCopy =
+    lang === "fr"
+      ? ([
+          { title: "Installation & configuration", desc: "Installation sur site, configuration et remise en main." },
+          { title: "Maintenance & réparation", desc: "Maintenance préventive et dépannage rapide." },
+          { title: "Administration réseau", desc: "Wi‑Fi, switching, routing, VPN et monitoring." },
+          { title: "Sécurité & surveillance", desc: "Firewall, protection endpoint, CCTV et contrôle d’accès." },
+          { title: "Solutions d’impression", desc: "Imprimantes, consommables et configuration pour équipes." },
+          { title: "SAV & support", desc: "Suivi de garantie et support fiable." }
+        ] as const)
+      : SERVICES;
+
+  const faqCopy =
+    lang === "fr"
+      ? ([
+          {
+            q: "Sous quel délai répondez-vous aux demandes de devis ?",
+            a: "Généralement le jour même (ouvré).\nPour les urgences, indiquez “urgent” dans le message."
+          },
+          {
+            q: "Faites-vous la livraison et l’installation ?",
+            a: "Oui — selon le produit et la localisation, la livraison et l’installation peuvent être incluses."
+          },
+          {
+            q: "Pouvez-vous nous aider à choisir le bon modèle ?",
+            a: "Bien sûr. Dites-nous l’usage, la quantité et le budget et nous proposerons les meilleurs choix."
+          },
+          {
+            q: "Proposez-vous un service après-vente ?",
+            a: "Oui. Nous assurons le suivi après livraison : dépannage et suivi de garantie."
+          }
+        ] as const)
+      : FAQ;
 
   return (
     <main>
@@ -186,27 +224,27 @@ export default async function HomePage() {
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-brand-500/20 bg-white/70 px-3 py-1 text-xs font-semibold text-brand-700 shadow-sm backdrop-blur">
                 <Icon name="spark" className="h-4 w-4" />
-                Your satisfaction is our obsession
+                {tt("home_badge")}
               </div>
               <h1 className="mt-4 text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
-                Equip, secure, and support your workplace — end to end.
+                {tt("home_heroTitle")}
               </h1>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600">
-                Product catalog, installation, and after‑sales service — with clear quotes and fast response.
+                {tt("home_heroDesc")}
               </p>
 
               <div className="mt-6 grid gap-3 sm:grid-cols-3">
                 <div className="rounded-2xl border border-slate-200 bg-white/70 p-4 shadow-sm backdrop-blur">
-                  <p className="text-xs font-semibold text-slate-700">15+ years</p>
-                  <p className="mt-1 text-sm text-slate-600">Experience</p>
+                  <p className="text-xs font-semibold text-slate-700">{tt("home_statExperienceTitle")}</p>
+                  <p className="mt-1 text-sm text-slate-600">{tt("home_statExperienceDesc")}</p>
                 </div>
                 <div className="rounded-2xl border border-slate-200 bg-white/70 p-4 shadow-sm backdrop-blur">
-                  <p className="text-xs font-semibold text-slate-700">3,000+ references</p>
-                  <p className="mt-1 text-sm text-slate-600">Products & parts</p>
+                  <p className="text-xs font-semibold text-slate-700">{tt("home_statRefsTitle")}</p>
+                  <p className="mt-1 text-sm text-slate-600">{tt("home_statRefsDesc")}</p>
                 </div>
                 <div className="rounded-2xl border border-slate-200 bg-white/70 p-4 shadow-sm backdrop-blur">
-                  <p className="text-xs font-semibold text-slate-700">Delivery & install</p>
-                  <p className="mt-1 text-sm text-slate-600">Available</p>
+                  <p className="text-xs font-semibold text-slate-700">{tt("home_statDeliveryTitle")}</p>
+                  <p className="mt-1 text-sm text-slate-600">{tt("home_statDeliveryDesc")}</p>
                 </div>
               </div>
 
@@ -215,19 +253,19 @@ export default async function HomePage() {
                   href="/products"
                   className="inline-flex items-center justify-center rounded-xl bg-brand-500 px-5 py-3 text-sm font-medium text-white hover:bg-brand-700"
                 >
-                  View catalog
+                  {tt("home_ctaCatalog")}
                 </Link>
                 <Link
                   href="/services"
                   className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-medium text-slate-800 hover:border-slate-400"
                 >
-                  Services
+                  {tt("home_ctaServices")}
                 </Link>
                 <a
                   href="#featured"
                   className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-medium text-slate-800 hover:border-slate-400"
                 >
-                  Featured
+                  {tt("home_ctaFeatured")}
                 </a>
               </div>
             </div>
@@ -235,40 +273,40 @@ export default async function HomePage() {
             <div className="grid gap-4">
               <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-500 to-brand-700 p-1 shadow-lg">
                 <div className="rounded-3xl bg-white/10 p-8 text-white backdrop-blur">
-                  <p className="text-sm/6 text-white/80">Fast quote workflow</p>
-                  <h2 className="mt-2 text-xl font-semibold tracking-tight">Short pages. Clear requests.</h2>
+                  <p className="text-sm/6 text-white/80">{tt("home_fastWorkflowEyebrow")}</p>
+                  <h2 className="mt-2 text-xl font-semibold tracking-tight">{tt("home_fastWorkflowTitle")}</h2>
                   <ul className="mt-4 space-y-3 text-sm">
                     <li className="flex gap-3">
                       <span className="mt-1 h-2 w-2 rounded-full bg-white/90" />
-                      Product lead form ready for Google Sheets
+                      {tt("home_fastWorkflowItem1")}
                     </li>
                     <li className="flex gap-3">
                       <span className="mt-1 h-2 w-2 rounded-full bg-white/90" />
-                      Category browsing for products & services
+                      {tt("home_fastWorkflowItem2")}
                     </li>
                     <li className="flex gap-3">
                       <span className="mt-1 h-2 w-2 rounded-full bg-white/90" />
-                      Installation, maintenance, and after‑sales support
+                      {tt("home_fastWorkflowItem3")}
                     </li>
                   </ul>
                   <div className="mt-6 rounded-2xl bg-white/10 p-4 text-xs text-white/80">
-                    Tip: add items from the dashboard, then share product/service links with clients.
+                    {tt("home_tip")}
                   </div>
                 </div>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-3">
                 <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
-                  <p className="text-sm font-semibold text-slate-900">Free delivery</p>
-                  <p className="mt-1 text-sm text-slate-600">On selected offers</p>
+                  <p className="text-sm font-semibold text-slate-900">{tt("home_valueDeliveryTitle")}</p>
+                  <p className="mt-1 text-sm text-slate-600">{tt("home_valueDeliveryDesc")}</p>
                 </div>
                 <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
-                  <p className="text-sm font-semibold text-slate-900">Installation</p>
-                  <p className="mt-1 text-sm text-slate-600">On-site setup</p>
+                  <p className="text-sm font-semibold text-slate-900">{tt("home_valueInstallTitle")}</p>
+                  <p className="mt-1 text-sm text-slate-600">{tt("home_valueInstallDesc")}</p>
                 </div>
                 <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
-                  <p className="text-sm font-semibold text-slate-900">After‑sales</p>
-                  <p className="mt-1 text-sm text-slate-600">SAV & support</p>
+                  <p className="text-sm font-semibold text-slate-900">{tt("home_valueSupportTitle")}</p>
+                  <p className="mt-1 text-sm text-slate-600">{tt("home_valueSupportDesc")}</p>
                 </div>
               </div>
             </div>
@@ -278,9 +316,9 @@ export default async function HomePage() {
 
       <section id="categories" className="mx-auto max-w-6xl px-6 py-14">
         <SectionHeading
-          eyebrow="Catalog"
-          title="Browse by category"
-          description="Fast access to the main business categories — inspired by our classic catalog."
+          eyebrow={tt("home_catalogEyebrow")}
+          title={tt("home_catalogTitle")}
+          description={tt("home_catalogDesc")}
         />
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {CATEGORIES.map((c) => (
@@ -297,7 +335,7 @@ export default async function HomePage() {
                 <p className="text-sm font-semibold text-slate-900">{c.name}</p>
               </div>
               <p className="mt-2 text-sm text-slate-600">{c.description}</p>
-              <p className="mt-4 text-sm font-medium text-brand-500">Explore →</p>
+              <p className="mt-4 text-sm font-medium text-brand-500">{tt("home_explore")}</p>
             </Link>
           ))}
         </div>
@@ -307,16 +345,16 @@ export default async function HomePage() {
         <div className="mx-auto max-w-6xl px-6 py-14">
           <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
             <SectionHeading
-              eyebrow="Why us"
-              title="A business-first IT partner"
-              description="We focus on fast delivery, clear advice, and reliable after‑sales — so your team stays productive."
+              eyebrow={tt("home_whyEyebrow")}
+              title={tt("home_whyTitle")}
+              description={tt("home_whyDesc")}
             />
             <div className="grid gap-4 sm:grid-cols-2">
               {[
-                { t: "Clear recommendations", d: "Shortlists based on your budget and use case." },
-                { t: "Trusted brands", d: "Reliable manufacturers and compatible parts." },
-                { t: "Installation on request", d: "On-site setup, configuration and handover." },
-                { t: "After‑sales service", d: "Maintenance, troubleshooting and warranty follow‑up." }
+                { t: tt("home_why1_t"), d: tt("home_why1_d") },
+                { t: tt("home_why2_t"), d: tt("home_why2_d") },
+                { t: tt("home_why3_t"), d: tt("home_why3_d") },
+                { t: tt("home_why4_t"), d: tt("home_why4_d") }
               ].map((it) => (
                 <div
                   key={it.t}
@@ -335,24 +373,24 @@ export default async function HomePage() {
         <div className="mx-auto max-w-6xl px-6 py-14">
           <div className="grid gap-10 lg:grid-cols-2 lg:items-start">
             <SectionHeading
-              eyebrow="About"
-              title="A practical partner for IT and office needs"
-              description="We help businesses equip, secure, and maintain their work environments — with clear recommendations and dependable support."
+              eyebrow={tt("home_aboutEyebrow")}
+              title={tt("home_aboutTitle")}
+              description={tt("home_aboutDesc")}
             />
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
-              <p className="text-sm font-semibold text-slate-900">Our approach</p>
+              <p className="text-sm font-semibold text-slate-900">{tt("home_approachTitle")}</p>
               <ul className="mt-3 space-y-2 text-sm text-slate-600">
                 <li className="flex gap-3">
                   <span className="mt-2 h-1.5 w-1.5 rounded-full bg-brand-500" />
-                  Shortlists instead of endless options.
+                  {tt("home_approach1")}
                 </li>
                 <li className="flex gap-3">
                   <span className="mt-2 h-1.5 w-1.5 rounded-full bg-brand-500" />
-                  Clear quotes: model, specs, warranty, delivery.
+                  {tt("home_approach2")}
                 </li>
                 <li className="flex gap-3">
                   <span className="mt-2 h-1.5 w-1.5 rounded-full bg-brand-500" />
-                  Setup + follow‑up support when you need it.
+                  {tt("home_approach3")}
                 </li>
               </ul>
               <div className="mt-6 flex flex-wrap gap-2">
@@ -377,16 +415,16 @@ export default async function HomePage() {
       <section id="services" className="mx-auto max-w-6xl px-6 py-14">
         <div className="flex items-end justify-between gap-4">
           <SectionHeading
-            eyebrow="Services"
-            title="Everything around the product"
-            description="From installation to maintenance — so your team stays productive."
+            eyebrow={tt("home_servicesEyebrow")}
+            title={tt("home_servicesTitle")}
+            description={tt("home_servicesDesc")}
           />
           <Link href="/services" className="text-sm font-medium text-brand-500 hover:text-brand-700">
-            View all →
+            {tt("home_viewAll")}
           </Link>
         </div>
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.map((s) => (
+          {servicesCopy.map((s) => (
             <div
               key={s.title}
               className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md"
@@ -402,25 +440,25 @@ export default async function HomePage() {
         <div className="mx-auto max-w-6xl px-6 py-14">
           <div className="flex items-end justify-between gap-4">
             <SectionHeading
-              eyebrow="Featured"
-              title="Featured products"
-              description="A quick gallery of what we provide — with images and category tags."
+              eyebrow={tt("home_featuredEyebrow")}
+              title={tt("home_featuredTitle")}
+              description={tt("home_featuredDesc")}
             />
             <Link href="/products" className="text-sm font-medium text-brand-500 hover:text-brand-700">
-              View all →
+              {tt("home_viewAll")}
             </Link>
           </div>
 
           {error ? (
             <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-              Products failed to load from Google Sheets. {error}
+              {tt("home_featuredLoadError")} {error}
             </div>
           ) : null}
 
           <div className="mt-8">
             {featured.length === 0 ? (
               <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-600 shadow-sm">
-                No products yet. Add products from the admin dashboard to populate this gallery.
+                {tt("home_featuredEmpty")}
               </div>
             ) : (
               <FeaturedCarousel products={featured} />
@@ -431,9 +469,9 @@ export default async function HomePage() {
 
       <section id="brands" className="mx-auto max-w-6xl px-6 py-14">
         <SectionHeading
-          eyebrow="Brands"
-          title="Trusted partners"
-          description="We work with widely used enterprise and SMB brands."
+          eyebrow={tt("home_brandsEyebrow")}
+          title={tt("home_brandsTitle")}
+          description={tt("home_brandsDesc")}
         />
         <div className="mt-8">
           <BrandMarquee brands={[...BRANDS]} />
@@ -443,12 +481,12 @@ export default async function HomePage() {
       <section id="faq" className="border-y border-slate-200 bg-white">
         <div className="mx-auto max-w-6xl px-6 py-14">
           <SectionHeading
-            eyebrow="FAQ"
-            title="Quick answers"
-            description="If you don’t see your question, send us a message."
+            eyebrow={tt("home_faqEyebrow")}
+            title={tt("home_faqTitle")}
+            description={tt("home_faqDesc")}
           />
           <div className="mt-8 max-w-3xl">
-            <FaqAccordion items={[...FAQ]} />
+            <FaqAccordion items={[...faqCopy]} />
           </div>
         </div>
       </section>
@@ -456,11 +494,9 @@ export default async function HomePage() {
       <section id="newsletter" className="mx-auto max-w-6xl px-6 py-14">
         <div className="grid gap-8 rounded-3xl bg-gradient-to-br from-brand-500 to-brand-700 p-8 text-white sm:p-10 lg:grid-cols-2 lg:items-center">
           <div>
-            <p className="text-xs font-semibold text-white/80">Newsletter</p>
-            <h2 className="mt-2 text-2xl font-semibold tracking-tight">Get new products and offers.</h2>
-            <p className="mt-2 text-sm text-white/80">
-              Short emails. No spam. Unsubscribe anytime.
-            </p>
+            <p className="text-xs font-semibold text-white/80">{tt("home_newsletterEyebrow")}</p>
+            <h2 className="mt-2 text-2xl font-semibold tracking-tight">{tt("home_newsletterTitle")}</h2>
+            <p className="mt-2 text-sm text-white/80">{tt("home_newsletterDesc")}</p>
           </div>
           <div className="rounded-2xl bg-white/10 p-4">
             <NewsletterForm />
@@ -471,29 +507,29 @@ export default async function HomePage() {
       <section id="contact" className="border-t border-slate-200 bg-white">
         <div className="mx-auto max-w-6xl px-6 py-14">
           <SectionHeading
-            eyebrow="Contact"
-            title="Tell us what you need"
-            description="Prefer email or phone? Use the details below — or send a quick message."
+            eyebrow={tt("home_contactEyebrow")}
+            title={tt("home_contactTitle")}
+            description={tt("home_contactDesc")}
           />
 
           <div className="mt-8 grid gap-6 lg:grid-cols-5">
             <div className="grid gap-4 lg:col-span-2">
               <a
                 className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-slate-300"
-                href="mailto:contact@aktechnology.ma"
+                href={`mailto:${SITE.email}`}
               >
-                <p className="text-sm font-semibold text-slate-900">Email</p>
-                <p className="mt-1 text-sm text-slate-600">contact@aktechnology.ma</p>
+                <p className="text-sm font-semibold text-slate-900">{tt("home_email")}</p>
+                <p className="mt-1 text-sm text-slate-600">{SITE.email}</p>
               </a>
               <a
                 className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-slate-300"
-                href="tel:0539997272"
+                href={`tel:${SITE.phoneTel}`}
               >
-                <p className="text-sm font-semibold text-slate-900">Phone</p>
-                <p className="mt-1 text-sm text-slate-600">05 39 99 72 72</p>
+                <p className="text-sm font-semibold text-slate-900">{tt("home_phone")}</p>
+                <p className="mt-1 text-sm text-slate-600">{SITE.phoneDisplay}</p>
               </a>
               <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-600">
-                For product-specific quotes, open a product and use the quote form on its page.
+                {tt("home_contactHint")}
               </div>
             </div>
 

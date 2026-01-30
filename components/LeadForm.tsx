@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 import { useToast } from "@/components/ToastProvider";
+import InlineAlert from "@/components/ui/InlineAlert";
+import { useLang } from "@/components/i18n/useLang";
+import { t } from "@/lib/i18n/shared";
 
 type LeadFormProps = {
   productId: string;
@@ -11,13 +14,16 @@ export default function LeadForm({ productId }: LeadFormProps) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
   const toast = useToast();
+  const { lang } = useLang();
+  const tt = (key: Parameters<typeof t>[1]) => t(lang, key);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus("sending");
     setError(null);
 
-    const form = new FormData(e.currentTarget);
+    const formEl = e.currentTarget;
+    const form = new FormData(formEl);
     const payload = {
       productId,
       name: String(form.get("name") ?? ""),
@@ -40,13 +46,13 @@ export default function LeadForm({ productId }: LeadFormProps) {
       }
 
       setStatus("sent");
-      toast.push({ variant: "success", title: "Request sent", message: "We’ll reply soon." });
-      (e.currentTarget as HTMLFormElement).reset();
+      toast.push({ variant: "success", title: tt("form_sentTitle"), message: tt("form_sentDesc") });
+      formEl.reset();
     } catch (err) {
       setStatus("error");
       const msg = err instanceof Error ? err.message : "Failed to submit.";
       setError(msg);
-      toast.push({ variant: "error", title: "Request failed", message: msg });
+      toast.push({ variant: "error", title: tt("form_failedTitle"), message: msg });
     }
   }
 
@@ -55,7 +61,7 @@ export default function LeadForm({ productId }: LeadFormProps) {
       <div className="grid gap-3">
         <div className="grid gap-1">
           <label className="text-xs font-medium text-slate-700" htmlFor="name">
-            Name
+            {tt("form_name")}
           </label>
           <input
             id="name"
@@ -66,7 +72,7 @@ export default function LeadForm({ productId }: LeadFormProps) {
         </div>
         <div className="grid gap-1">
           <label className="text-xs font-medium text-slate-700" htmlFor="email">
-            Email
+            {tt("form_email")}
           </label>
           <input
             id="email"
@@ -79,7 +85,7 @@ export default function LeadForm({ productId }: LeadFormProps) {
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="grid gap-1">
             <label className="text-xs font-medium text-slate-700" htmlFor="phone">
-              Phone (optional)
+              {tt("form_phoneOptional")}
             </label>
             <input
               id="phone"
@@ -89,7 +95,7 @@ export default function LeadForm({ productId }: LeadFormProps) {
           </div>
           <div className="grid gap-1">
             <label className="text-xs font-medium text-slate-700" htmlFor="company">
-              Company (optional)
+              {tt("form_companyOptional")}
             </label>
             <input
               id="company"
@@ -100,7 +106,7 @@ export default function LeadForm({ productId }: LeadFormProps) {
         </div>
         <div className="grid gap-1">
           <label className="text-xs font-medium text-slate-700" htmlFor="message">
-            Message (optional)
+            {tt("form_messageOptional")}
           </label>
           <textarea
             id="message"
@@ -117,14 +123,18 @@ export default function LeadForm({ productId }: LeadFormProps) {
         disabled={status === "sending"}
         className="inline-flex h-11 w-full items-center justify-center rounded-xl bg-brand-500 px-4 text-sm font-medium text-white hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-70"
       >
-        {status === "sending" ? "Sending…" : "Send"}
+        {status === "sending" ? tt("form_sending") : tt("form_send")}
       </button>
 
       {status === "sent" ? (
-        <p className="text-sm font-medium text-emerald-700">Thanks — we received your request.</p>
+        <InlineAlert variant="success" title={tt("form_sentTitle")} message={tt("form_sentDesc")} />
       ) : null}
       {status === "error" ? (
-        <p className="text-sm font-medium text-red-700">{error ?? "Failed to submit."}</p>
+        <InlineAlert
+          variant="error"
+          title={tt("form_failedTitle")}
+          message={error ?? tt("form_failedDesc")}
+        />
       ) : null}
     </form>
   );

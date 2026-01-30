@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import ToastProvider from "@/components/ToastProvider";
 import WhatsAppWidget from "@/components/WhatsAppWidget";
+import { getServerLang } from "@/lib/i18n/server";
 
 function getSiteUrl() {
   const raw = process.env.NEXT_PUBLIC_SITE_URL;
@@ -24,8 +25,9 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const lang = getServerLang();
   return (
-    <html lang="en">
+    <html lang={lang}>
       <body className="min-h-screen">
         <ToastProvider>
           {children}

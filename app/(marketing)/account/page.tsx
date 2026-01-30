@@ -4,8 +4,12 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import { getFirebaseAuth } from "@/lib/firebaseClient";
+import AuthCard from "@/components/auth/AuthCard";
+import FirebaseAuthForm from "@/components/auth/FirebaseAuthForm";
+import { useLang } from "@/components/i18n/useLang";
 
 export default function AccountPage() {
+  const { lang } = useLang();
   const [email, setEmail] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -34,39 +38,46 @@ export default function AccountPage() {
 
   if (!email) {
     return (
-      <main className="mx-auto max-w-4xl px-6 py-14">
-        <h1 className="text-2xl font-semibold text-slate-900">Account</h1>
-        <p className="mt-2 text-sm text-slate-600">You’re not signed in.</p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Link
-            href="/auth/login"
-            className="inline-flex h-10 items-center justify-center rounded-xl bg-brand-500 px-4 text-sm font-semibold text-white hover:bg-brand-700"
-          >
-            Sign in
-          </Link>
-        </div>
-      </main>
+      <AuthCard
+        title={lang === "fr" ? "Compte" : "Account"}
+        subtitle={lang === "fr" ? "Connectez-vous pour accéder à votre espace." : "Sign in to access your account."}
+        footer={
+          <div className="flex items-center justify-between text-sm">
+            <p className="text-xs text-slate-500">
+              {lang === "fr" ? "Vous pouvez aussi vous connecter avec Google." : "You can also sign in with Google."}
+            </p>
+            <Link className="font-semibold text-slate-700 hover:text-brand-700" href="/">
+              {lang === "fr" ? "Retour au site" : "Back to site"}
+            </Link>
+          </div>
+        }
+      >
+        <FirebaseAuthForm mode="signin" audience="client" />
+      </AuthCard>
     );
   }
 
   return (
     <main className="mx-auto max-w-4xl px-6 py-14">
       <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h1 className="text-2xl font-semibold text-slate-900">Account</h1>
-        <p className="mt-2 text-sm text-slate-600">Signed in as <span className="font-semibold">{email}</span>.</p>
+        <h1 className="text-2xl font-semibold text-slate-900">{lang === "fr" ? "Compte" : "Account"}</h1>
+        <p className="mt-2 text-sm text-slate-600">
+          {lang === "fr" ? "Connecté en tant que" : "Signed in as"}{" "}
+          <span className="font-semibold">{email}</span>.
+        </p>
 
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
           <Link
             href="/products"
             className="rounded-2xl border border-slate-200 bg-slate-50 p-5 text-sm font-semibold text-slate-900 hover:border-slate-300"
           >
-            Browse products →
+            {lang === "fr" ? "Voir les produits →" : "Browse products →"}
           </Link>
           <Link
             href="/services"
             className="rounded-2xl border border-slate-200 bg-slate-50 p-5 text-sm font-semibold text-slate-900 hover:border-slate-300"
           >
-            Browse services →
+            {lang === "fr" ? "Voir les services →" : "Browse services →"}
           </Link>
         </div>
 
@@ -75,7 +86,7 @@ export default function AccountPage() {
           onClick={logout}
           className="mt-6 inline-flex h-10 items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 hover:border-slate-400"
         >
-          Sign out
+          {lang === "fr" ? "Se déconnecter" : "Sign out"}
         </button>
       </div>
     </main>

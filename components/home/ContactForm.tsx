@@ -2,18 +2,24 @@
 
 import { useState } from "react";
 import { useToast } from "@/components/ToastProvider";
+import InlineAlert from "@/components/ui/InlineAlert";
+import { useLang } from "@/components/i18n/useLang";
+import { t } from "@/lib/i18n/shared";
 
 export default function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
   const toast = useToast();
+  const { lang } = useLang();
+  const tt = (key: Parameters<typeof t>[1]) => t(lang, key);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus("sending");
     setError(null);
 
-    const form = new FormData(e.currentTarget);
+    const formEl = e.currentTarget;
+    const form = new FormData(formEl);
     const payload = {
       name: String(form.get("name") ?? ""),
       email: String(form.get("email") ?? ""),
@@ -34,13 +40,13 @@ export default function ContactForm() {
       }
 
       setStatus("sent");
-      toast.push({ variant: "success", title: "Message sent", message: "We’ll get back to you soon." });
-      (e.currentTarget as HTMLFormElement).reset();
+      toast.push({ variant: "success", title: tt("form_sentTitle"), message: tt("form_sentDesc") });
+      formEl.reset();
     } catch (err) {
       setStatus("error");
       const msg = err instanceof Error ? err.message : "Failed to send.";
       setError(msg);
-      toast.push({ variant: "error", title: "Message failed", message: msg });
+      toast.push({ variant: "error", title: tt("form_failedTitle"), message: msg });
     }
   }
 
@@ -49,7 +55,7 @@ export default function ContactForm() {
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="grid gap-1">
           <label className="text-xs font-medium text-slate-700" htmlFor="contact-name">
-            Name
+            {tt("form_name")}
           </label>
           <input
             id="contact-name"
@@ -60,7 +66,7 @@ export default function ContactForm() {
         </div>
         <div className="grid gap-1">
           <label className="text-xs font-medium text-slate-700" htmlFor="contact-email">
-            Email
+            {tt("form_email")}
           </label>
           <input
             id="contact-email"
@@ -73,7 +79,7 @@ export default function ContactForm() {
       </div>
       <div className="grid gap-1">
         <label className="text-xs font-medium text-slate-700" htmlFor="contact-phone">
-          Phone (optional)
+          {tt("form_phoneOptional")}
         </label>
         <input
           id="contact-phone"
@@ -83,7 +89,7 @@ export default function ContactForm() {
       </div>
       <div className="grid gap-1">
         <label className="text-xs font-medium text-slate-700" htmlFor="contact-message">
-          Message
+          {tt("form_message")}
         </label>
         <textarea
           id="contact-message"
@@ -100,14 +106,14 @@ export default function ContactForm() {
         disabled={status === "sending"}
         className="inline-flex h-11 w-full items-center justify-center rounded-xl bg-brand-500 px-4 text-sm font-medium text-white hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-70"
       >
-        {status === "sending" ? "Sending…" : "Send message"}
+        {status === "sending" ? tt("form_sending") : tt("form_sendMessage")}
       </button>
 
       {status === "sent" ? (
-        <p className="text-sm font-medium text-emerald-700">Thanks — we’ll get back to you soon.</p>
+        <InlineAlert variant="success" title={tt("form_sentTitle")} message={tt("form_sentDesc")} />
       ) : null}
       {status === "error" ? (
-        <p className="text-sm font-medium text-red-700">{error ?? "Failed to send."}</p>
+        <InlineAlert variant="error" title={tt("form_failedTitle")} message={error ?? tt("form_failedDesc")} />
       ) : null}
     </form>
   );

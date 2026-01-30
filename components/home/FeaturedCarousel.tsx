@@ -3,10 +3,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Product } from "@/lib/products";
 import ProductCard from "@/components/ProductCard";
+import { useLang } from "@/components/i18n/useLang";
+import { t } from "@/lib/i18n/shared";
 
 export default function FeaturedCarousel({ products }: { products: Product[] }) {
   const scrollerRef = useRef<HTMLDivElement | null>(null);
   const [paused, setPaused] = useState(false);
+  const { lang } = useLang();
+  const tt = (key: Parameters<typeof t>[1]) => t(lang, key);
 
   const hasMany = products.length > 3;
 
@@ -48,14 +52,14 @@ export default function FeaturedCarousel({ products }: { products: Product[] }) 
           onClick={() => scrollBy(-320)}
           className="inline-flex h-9 items-center justify-center rounded-xl border border-slate-300 bg-white px-3 text-sm font-medium text-slate-800 hover:border-slate-400"
         >
-          Prev
+          {tt("carousel_prev")}
         </button>
         <button
           type="button"
           onClick={() => scrollBy(320)}
           className="inline-flex h-9 items-center justify-center rounded-xl border border-slate-300 bg-white px-3 text-sm font-medium text-slate-800 hover:border-slate-400"
         >
-          Next
+          {tt("carousel_next")}
         </button>
       </div>
 

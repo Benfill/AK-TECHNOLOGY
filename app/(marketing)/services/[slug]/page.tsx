@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getServiceBySlugSafe } from "@/lib/services";
+import { getAllServicesSafe, getServiceBySlugSafe } from "@/lib/services";
 import ServiceRequestForm from "@/components/ServiceRequestForm";
+import { getServerLang } from "@/lib/i18n/server";
+import { t } from "@/lib/i18n/shared";
+import ServiceCard from "@/components/ServiceCard";
 
 export const dynamic = "force-dynamic";
 
@@ -25,18 +28,30 @@ export async function generateMetadata({
 }
 
 export default async function ServicePage({ params }: { params: { slug: string } }) {
-  const { service, error } = await getServiceBySlugSafe(params.slug);
+  const lang = getServerLang();
+  const tt = (key: Parameters<typeof t>[1]) => t(lang, key);
+
+  const [{ service, error }, { services: allServices }] = await Promise.all([
+    getServiceBySlugSafe(params.slug),
+    getAllServicesSafe()
+  ]);
   if (!service) {
     if (error) {
       return (
         <main className="mx-auto max-w-3xl px-6 py-12">
-          <h1 className="text-2xl font-semibold text-slate-900">Service failed to load</h1>
+          <h1 className="text-2xl font-semibold text-slate-900">{tt("service_failed")}</h1>
           <p className="mt-2 text-sm text-slate-600">{error}</p>
         </main>
       );
     }
     notFound();
   }
+
+  const sameCategory = allServices
+    .filter((s) => s.id !== service.id)
+    .filter((s) => (service.category ? s.category === service.category : true));
+  const fallback = allServices.filter((s) => s.id !== service.id);
+  const similar = (sameCategory.length ? sameCategory : fallback).slice(0, 4);
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-12">
@@ -70,18 +85,33 @@ export default async function ServicePage({ params }: { params: { slug: string }
 
         <aside className="lg:col-span-2">
           <div className="sticky top-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 className="text-lg font-semibold text-slate-900">Request this service</h2>
-            <p className="mt-1 text-sm text-slate-600">Tell us your scope and we’ll reply quickly.</p>
+            <h2 className="text-lg font-semibold text-slate-900">{tt("service_requestTitle")}</h2>
+            <p className="mt-1 text-sm text-slate-600">{tt("service_requestDesc")}</p>
             <div className="mt-5">
               <ServiceRequestForm serviceName={service.name} />
             </div>
             <p className="mt-4 text-xs text-slate-500">
-              Requests are saved to the Google Sheet tab <span className="font-medium">Contacts</span>.
+              {tt("service_formHint")}
             </p>
           </div>
         </aside>
       </div>
+
+      {similar.length ? (
+        <section className="mt-12">
+          <div className="flex items-end justify-between gap-4">
+            <h2 className="text-xl font-semibold text-slate-900">{tt("service_similar")}</h2>
+            <a className="text-sm font-medium text-brand-500 hover:text-brand-700" href="/services">
+              {tt("home_viewAll")}
+            </a>
+          </div>
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {similar.map((s) => (
+              <ServiceCard key={s.id} service={s} />
+            ))}
+          </div>
+        </section>
+      ) : null}
     </main>
   );
 }
-

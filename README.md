@@ -40,5 +40,9 @@ npm run dev
   - `Categories` header row: `id,slug,name,kind,description,createdAt,updatedAt`
 - Share the sheet with your Service Account email.
 - Set `GOOGLE_SHEET_ID`, `GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_PRIVATE_KEY` in `.env`.
-# AK-TECHNOLOGY
-# AK-TECHNOLOGY
+
+## Seed demo data
+
+- Make sure Google Sheets API is enabled for your Google Cloud project and the sheet is shared with the Service Account.
+- Go to `/admin/dashboard` and click `Seed demo data`.
+  - This only **adds missing** categories/products/services (it won’t delete existing rows).

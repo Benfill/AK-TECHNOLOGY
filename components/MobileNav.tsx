@@ -2,11 +2,15 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { useLang } from "@/components/i18n/useLang";
+import { t } from "@/lib/i18n/shared";
 
 type NavItem = { href: string; label: string };
 
 export default function MobileNav({ items }: { items: NavItem[] }) {
   const [open, setOpen] = useState(false);
+  const { lang } = useLang();
+  const tt = (key: Parameters<typeof t>[1]) => t(lang, key);
 
   return (
     <div className="md:hidden">
@@ -16,7 +20,7 @@ export default function MobileNav({ items }: { items: NavItem[] }) {
         className="inline-flex h-10 items-center justify-center rounded-xl border border-slate-300 bg-white px-3 text-sm font-medium text-slate-800 hover:border-slate-400"
         aria-label="Open menu"
       >
-        Menu
+        {tt("mobile_menu")}
       </button>
 
       {open ? (
@@ -24,13 +28,13 @@ export default function MobileNav({ items }: { items: NavItem[] }) {
           <div className="absolute inset-0 bg-slate-900/40" onClick={() => setOpen(false)} />
           <div className="absolute right-0 top-0 h-full w-[min(320px,90vw)] bg-white p-5 shadow-xl">
             <div className="flex items-center justify-between">
-              <p className="text-sm font-semibold text-slate-900">Navigation</p>
+              <p className="text-sm font-semibold text-slate-900">{tt("mobile_navigation")}</p>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
                 className="inline-flex h-9 items-center justify-center rounded-xl border border-slate-300 bg-white px-3 text-sm font-medium text-slate-800 hover:border-slate-400"
               >
-                Close
+                {tt("mobile_close")}
               </button>
             </div>
 
@@ -52,4 +56,3 @@ export default function MobileNav({ items }: { items: NavItem[] }) {
     </div>
   );
 }
-

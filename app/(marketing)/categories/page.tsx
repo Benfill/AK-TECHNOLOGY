@@ -1,33 +1,37 @@
 import Link from "next/link";
 import { getAllCategoriesSafe } from "@/lib/categories";
+import { getServerLang } from "@/lib/i18n/server";
+import { t } from "@/lib/i18n/shared";
 
 export const dynamic = "force-dynamic";
 
 export default async function CategoriesPage() {
+  const lang = getServerLang();
+  const tt = (key: Parameters<typeof t>[1]) => t(lang, key);
   const { categories, error } = await getAllCategoriesSafe();
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-12">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-semibold text-slate-900">Categories</h1>
-          <p className="mt-2 text-sm text-slate-600">Pick a category to browse products or services.</p>
+          <h1 className="text-3xl font-semibold text-slate-900">{tt("categories_title")}</h1>
+          <p className="mt-2 text-sm text-slate-600">{tt("categories_subtitle")}</p>
         </div>
         <Link className="text-sm font-medium text-brand-500 hover:text-brand-700" href="/products">
-          View all products →
+          {tt("categories_viewAllProducts")}
         </Link>
       </div>
 
       {error ? (
         <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-          Categories failed to load from Google Sheets. {error}
+          {tt("categories_error")} {error}
         </div>
       ) : null}
 
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {categories.length === 0 ? (
           <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-600 shadow-sm sm:col-span-2 lg:col-span-3">
-            No categories yet. Add categories from the admin dashboard.
+            {tt("categories_empty")}
           </div>
         ) : (
           categories.map((c) => (
@@ -51,7 +55,7 @@ export default async function CategoriesPage() {
                     href={`/services?category=${encodeURIComponent(c.name)}`}
                     className="inline-flex h-10 items-center justify-center rounded-xl bg-brand-500 px-4 text-sm font-medium text-white hover:bg-brand-700"
                   >
-                    View services
+                    {tt("categories_viewServices")}
                   </Link>
                 ) : c.kind === "both" ? (
                   <>
@@ -59,13 +63,13 @@ export default async function CategoriesPage() {
                       href={`/products?category=${encodeURIComponent(c.name)}`}
                       className="inline-flex h-10 items-center justify-center rounded-xl bg-brand-500 px-4 text-sm font-medium text-white hover:bg-brand-700"
                     >
-                      Products
+                      {tt("nav_products")}
                     </Link>
                     <Link
                       href={`/services?category=${encodeURIComponent(c.name)}`}
                       className="inline-flex h-10 items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-sm font-medium text-slate-800 hover:border-slate-400"
                     >
-                      Services
+                      {tt("nav_services")}
                     </Link>
                   </>
                 ) : (
@@ -73,7 +77,7 @@ export default async function CategoriesPage() {
                     href={`/products?category=${encodeURIComponent(c.name)}`}
                     className="inline-flex h-10 items-center justify-center rounded-xl bg-brand-500 px-4 text-sm font-medium text-white hover:bg-brand-700"
                   >
-                    View products
+                    {tt("categories_viewProducts")}
                   </Link>
                 )}
               </div>
@@ -84,4 +88,3 @@ export default async function CategoriesPage() {
     </main>
   );
 }
-

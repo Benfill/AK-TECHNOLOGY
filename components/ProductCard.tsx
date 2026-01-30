@@ -1,5 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import type { Product } from "@/lib/products";
+import { useLang } from "@/components/i18n/useLang";
+import { t } from "@/lib/i18n/shared";
 
 function CategoryPill({ category }: { category: string | null }) {
   if (!category) return null;
@@ -17,6 +21,7 @@ export default function ProductCard({
   product: Product;
   className?: string;
 }) {
+  const { lang } = useLang();
   return (
     <Link
       href={`/products/${product.slug}`}
@@ -46,7 +51,7 @@ export default function ProductCard({
         </div>
         <p className="mt-2 line-clamp-3 text-sm text-slate-600">{product.shortDescription}</p>
         <p className="mt-4 text-sm font-medium text-brand-500 group-hover:text-brand-700">
-          Open →
+          {t(lang, "card_open")}
         </p>
       </div>
     </Link>

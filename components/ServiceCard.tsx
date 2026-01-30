@@ -1,5 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import type { Service } from "@/lib/services";
+import { useLang } from "@/components/i18n/useLang";
+import { t } from "@/lib/i18n/shared";
 
 export default function ServiceCard({
   service,
@@ -8,6 +12,7 @@ export default function ServiceCard({
   service: Service;
   className?: string;
 }) {
+  const { lang } = useLang();
   return (
     <Link
       href={`/services/${service.slug}`}
@@ -41,10 +46,9 @@ export default function ServiceCard({
         </div>
         <p className="mt-2 line-clamp-3 text-sm text-slate-600">{service.shortDescription}</p>
         <p className="mt-4 text-sm font-medium text-brand-500 group-hover:text-brand-700">
-          Open →
+          {t(lang, "card_open")}
         </p>
       </div>
     </Link>
   );
 }
-

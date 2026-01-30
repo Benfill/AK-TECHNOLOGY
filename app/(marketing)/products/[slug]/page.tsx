@@ -1,7 +1,10 @@
 import { notFound } from "next/navigation";
 import LeadForm from "@/components/LeadForm";
-import { getProductBySlugSafe } from "@/lib/products";
+import { getAllProductsSafe, getProductBySlugSafe } from "@/lib/products";
 import type { Metadata } from "next";
+import { getServerLang } from "@/lib/i18n/server";
+import { t } from "@/lib/i18n/shared";
+import ProductCard from "@/components/ProductCard";
 
 export const dynamic = "force-dynamic";
 
@@ -25,18 +28,30 @@ export async function generateMetadata({
 }
 
 export default async function ProductPage({ params }: { params: { slug: string } }) {
-  const { product, error } = await getProductBySlugSafe(params.slug);
+  const lang = getServerLang();
+  const tt = (key: Parameters<typeof t>[1]) => t(lang, key);
+
+  const [{ product, error }, { products: allProducts }] = await Promise.all([
+    getProductBySlugSafe(params.slug),
+    getAllProductsSafe()
+  ]);
   if (!product) {
     if (error) {
       return (
         <main className="mx-auto max-w-3xl px-6 py-12">
-          <h1 className="text-2xl font-semibold text-slate-900">Product failed to load</h1>
+          <h1 className="text-2xl font-semibold text-slate-900">{tt("product_failed")}</h1>
           <p className="mt-2 text-sm text-slate-600">{error}</p>
         </main>
       );
     }
     notFound();
   }
+
+  const sameCategory = allProducts
+    .filter((p) => p.id !== product.id)
+    .filter((p) => (product.category ? p.category === product.category : true));
+  const fallback = allProducts.filter((p) => p.id !== product.id);
+  const similar = (sameCategory.length ? sameCategory : fallback).slice(0, 4);
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-12">
@@ -70,20 +85,35 @@ export default async function ProductPage({ params }: { params: { slug: string }
 
         <aside className="lg:col-span-2">
           <div className="sticky top-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 className="text-lg font-semibold text-slate-900">Request a quote</h2>
+            <h2 className="text-lg font-semibold text-slate-900">{tt("product_quoteTitle")}</h2>
             <p className="mt-1 text-sm text-slate-600">
-              We’ll reply quickly with availability and pricing.
+              {tt("product_quoteDesc")}
             </p>
             <div className="mt-5">
               <LeadForm productId={product.id} />
             </div>
             <p className="mt-4 text-xs text-slate-500">
-              This form is ready to integrate with Google Sheets via
-              <span className="font-medium"> GOOGLE_SHEETS_WEBHOOK_URL</span>.
+              {tt("product_formHint")}
             </p>
           </div>
         </aside>
       </div>
+
+      {similar.length ? (
+        <section className="mt-12">
+          <div className="flex items-end justify-between gap-4">
+            <h2 className="text-xl font-semibold text-slate-900">{tt("product_similar")}</h2>
+            <a className="text-sm font-medium text-brand-500 hover:text-brand-700" href="/products">
+              {tt("home_viewAll")}
+            </a>
+          </div>
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {similar.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </div>
+        </section>
+      ) : null}
     </main>
   );
 }

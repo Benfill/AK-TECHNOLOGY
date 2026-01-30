@@ -4,6 +4,7 @@ import AdminShell from "@/components/admin/AdminShell";
 import { getAllProductsSafe } from "@/lib/products";
 import { getAllServicesSafe } from "@/lib/services";
 import { getAllCategoriesSafe } from "@/lib/categories";
+import SeedButton from "@/components/admin/SeedButton";
 
 export const dynamic = "force-dynamic";
 
@@ -57,6 +58,7 @@ export default async function AdminDashboardPage() {
           >
             New service
           </Link>
+          <SeedButton />
         </>
       }
     >

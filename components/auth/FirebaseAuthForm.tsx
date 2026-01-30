@@ -95,7 +95,13 @@ export default function FirebaseAuthForm({
         <div className="h-px flex-1 bg-slate-200" />
       </div>
 
-      <div className="grid gap-3">
+      <form
+        className="grid gap-3"
+        onSubmit={(e) => {
+          e.preventDefault();
+          doEmailPassword();
+        }}
+      >
         <div className="grid gap-1">
           <label className="text-xs font-medium text-slate-700" htmlFor="email">
             Email
@@ -126,14 +132,13 @@ export default function FirebaseAuthForm({
         </div>
 
         <button
-          type="button"
-          onClick={doEmailPassword}
+          type="submit"
           disabled={status === "loading"}
           className="inline-flex h-11 w-full items-center justify-center rounded-xl bg-brand-500 px-4 text-sm font-semibold text-white hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-70"
         >
           {status === "loading" ? "Please wait…" : mode === "signup" ? "Create account" : "Sign in"}
         </button>
-      </div>
+      </form>
 
       {error ? <p className="text-sm font-medium text-red-700">{error}</p> : null}
 
@@ -146,4 +151,3 @@ export default function FirebaseAuthForm({
     </div>
   );
 }
-
