@@ -1,26 +1,38 @@
-# AK Technology (Next.js)
+# AK Technology
 
-Modern Next.js fullstack website (products + admin dashboard + lead form) using Google Sheets as the database.
+Product and service catalogue for an IT equipment business, in French and English, with quote requests and an admin area. Google Sheets is used as the database, so the content can also be read in a spreadsheet.
 
-## Setup
+Live site: <https://ak-technology.vercel.app>
 
-1) Install deps
+## Features
+
+- Catalogue of products and services, by category
+- Quote request form on each product, and a contact form
+- Admin area to manage products, services, categories and users, and to follow requests and messages
+- Admin login with Firebase or with a password
+- French and English, light and dark theme, sitemap
+
+A quote request is saved for the business to answer. The site does not calculate prices and does not take payments.
+
+## Tech stack
+
+Next.js 14 (App Router), TypeScript, Tailwind CSS, Zod, Google Sheets API, Firebase Authentication.
+
+## Getting started
+
+You need Node.js 18.17 or later and [pnpm](https://pnpm.io/).
 
 ```bash
-npm install
-```
-
-2) Configure env
-
-```bash
+git clone https://github.com/Benfill/AK-TECHNOLOGY.git
+cd AK-TECHNOLOGY
+pnpm install
 cp .env.example .env
+pnpm dev
 ```
 
-3) Run
+Open <http://localhost:3000>. The catalogue stays empty until Google Sheets is set up as described below. Never commit the `.env` file.
 
-```bash
-npm run dev
-```
+Checks: `pnpm typecheck` and `pnpm build`. There are no automated tests yet.
 
 ## Admin
 
@@ -44,5 +56,4 @@ npm run dev
 ## Seed demo data
 
 - Make sure Google Sheets API is enabled for your Google Cloud project and the sheet is shared with the Service Account.
-- Go to `/admin/dashboard` and click `Seed demo data`.
-  - This only **adds missing** categories/products/services (it won’t delete existing rows).
+- Go to `/admin/dashboard` and click `Seed demo data`. This only **adds missing** categories/products/services (it does not delete existing rows).
